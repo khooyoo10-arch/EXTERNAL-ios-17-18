@@ -1,0 +1,55 @@
+name: Build ZEX Storage IPA
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install deps
+        run: brew install ldid make dpkg
+
+      - name: Clone Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git $HOME/theos
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+
+      - name: Setup SDK
+        run: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          mkdir -p $HOME/theos/sdks
+          ln -sf "$SDK" "$HOME/theos/sdks/$(basename $SDK)"
+
+      - name: Build dylib
+        run: |
+          export THEOS=$HOME/theos
+          export PATH="$HOME/theos/bin:$(brew --prefix make)/libexec/gnubin:$PATH"
+          cd FilzaSlop-main
+          make clean && make package FINALPACKAGE=1
+          find . -name "FilzaApplySandboxExt.dylib"
+
+      - name: Inject dylib into base IPA
+        run: |
+          DYLIB=$(find FilzaSlop-main -name "FilzaApplySandboxExt.dylib" | head -1)
+          echo "Dylib: $DYLIB"
+          BASE="FilzaSlop-main/base_filza.ipa"
+          mkdir -p out
+          unzip -q "$BASE" -d out
+          APP=$(find out/Payload -maxdepth 1 -name "*.app" -type d | head -1)
+          echo "App: $APP"
+          mkdir -p "$APP/Frameworks"
+          cp "$DYLIB" "$APP/Frameworks/FilzaApplySandboxExt.dylib"
+          codesign --remove-signature "$APP/Frameworks/FilzaApplySandboxExt.dylib" || true
+          rm -f "$APP/MCMIdentifiers.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName ZEX Storage" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleName ZEX Storage" "$APP/Info.plist"
+          cd out && zip -qry ../ZEXStorage-unsigned.ipa Payload
+          echo "Done: $(du -sh ../ZEXStorage-unsigned.ipa)"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZEXStorage-unsigned
+          path: ZEXStorage-unsigned.ipa
+          retention-days: 30

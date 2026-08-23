@@ -1,0 +1,173 @@
+{
+  "version": "1.0",
+  "telegram": "https://whatsapp.com/channel/0029Vb7UASL3bbV7CzGzUb04",
+  "typeA": {
+    "name": "Game",
+    "iosPath": "",
+    "mcmFolder": "[MHA-C2] App Data"
+  },
+  "typeB": {
+    "name": "Type B",
+    "mcmFolder": "[MHA-C12] System Data"
+  },
+  "option1Slots": [
+    {
+      "id": 1,
+      "name": "AIM DRAG",
+      "description": "SMOOTH AIMDRAG",
+      "type": "A",
+      "fileName": "cache_res 20.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "fileUrl": "http://144.172.105.169:9002/slots/option1/1/cache_res 20.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "imageUrl": "http://144.172.105.169:9002/slots/option1/1/cover.jpg",
+      "subPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles/",
+      "ffthPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles",
+      "ffmaxPath": "com.dts.freefiremax/Documents/contentcache/Compulsory/ios/gameassetbundles/"
+    },
+    {
+      "id": 2,
+      "name": "AIMNECK",
+      "description": "NECK HS LEGIT",
+      "type": "AB",
+      "fileName": "cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "fileUrl": "http://144.172.105.169:9002/slots/option1/2/cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "subPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles/",
+      "iosPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles/",
+      "ffthPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles/",
+      "ffmaxPath": "com.dts.freefiremax/Documents/contentcache/Compulsory/ios/gameassetbundles/"
+    },
+    {
+      "id": 3,
+      "name": "AIM BODY 90%",
+      "description": "BODY HS RANK (RISK)",
+      "type": "A",
+      "fileName": "cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "fileUrl": "http://144.172.105.169:9002/slots/option1/3/cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "subPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles/",
+      "ffthPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles/",
+      "ffmaxPath": "com.dts.freefiremax/Documents/contentcache/Compulsory/ios/gameassetbundles/"
+    },
+    {
+      "id": 4,
+      "name": "AIM BODY 100%",
+      "description": "BODY HS (ONLY FOR ROOMS)",
+      "type": "AB",
+      "fileName": "cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "fileUrl": "http://144.172.105.169:9002/slots/option1/4/cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "ffthPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles/",
+      "ffmaxPath": "com.dts.freefiremax/Documents/contentcache/Compulsory/ios/gameassetbundles/"
+    },
+    {
+      "id": 5,
+      "name": "AIM CHEST",
+      "description": "CHEST HEADSHOT",
+      "type": "AB",
+      "fileName": "cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "fileUrl": "http://144.172.105.169:9002/slots/option1/5/cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "ffthPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles/",
+      "ffmaxPath": "com.dts.freefiremax/Documents/contentcache/Compulsory/ios/gameassetbundles/"
+    },
+    {
+      "id": 6,
+      "name": "TOP DRAG",
+      "description": "LEGIT DRAG HS",
+      "type": "AB",
+      "fileName": "cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "fileUrl": "http://144.172.105.169:9002/slots/option1/6/cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "ffthPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles/",
+      "ffmaxPath": "com.dts.freefiremax/Documents/contentcache/Compulsory/ios/gameassetbundles/"
+    },
+    {
+      "id": 7,
+      "name": "MAGIC BULLET",
+      "description": "INCREASE HITBOX",
+      "type": "AB",
+      "fileName": "cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "fileUrl": "http://144.172.105.169:9002/slots/option1/7/cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "ffthPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles/",
+      "ffmaxPath": "com.dts.freefiremax/Documents/contentcache/Compulsory/ios/gameassetbundles/"
+    }
+  ],
+  "option2Slots": [
+    {
+      "id": 1,
+      "name": "WEAPON HOLOGRAM",
+      "description": "RED+WHITE WEAPON",
+      "type": "AB",
+      "fileName": "shaders.HPt9DZviTSXL9hpGW9QNOMigNLA~3D",
+      "fileUrl": "http://144.172.105.169:9002/slots/option2/1/shaders.HPt9DZviTSXL9hpGW9QNOMigNLA~3D",
+      "imageUrl": "http://144.172.105.169:9002/slots/option2/1/cover.jpg",
+      "ffthPath": "com.dts.freefireth/Documents/contentcache/Optional/ios/gameassetbundles/"
+    },
+    {
+      "id": 2,
+      "name": "WEAPON PURPLE",
+      "description": "FFNORMAL WEPAON HOLOGRAM",
+      "type": "AB",
+      "fileName": "",
+      "fileUrl": "",
+      "ffthPath": "com.dts.freefireth/Documents/contentcache/Optional/ios/gameassetbundles/"
+    },
+    {
+      "id": 3,
+      "name": "WEAPON BLUE HOLOGRAM",
+      "description": "FF NORMAL WEAPON BLUE HOLOGRAM",
+      "type": "AB",
+      "fileName": "shaders.HPt9DZviTSXL9hpGW9QNOMigNLA~3D",
+      "fileUrl": "http://144.172.105.169:9002/slots/option2/3/shaders.HPt9DZviTSXL9hpGW9QNOMigNLA~3D",
+      "ffthPath": "com.dts.freefireth/Documents/contentcache/Optional/ios/gameassetbundles/"
+    }
+  ],
+  "option3Slots": [
+    {
+      "id": 3,
+      "name": "MOD SKIN 1",
+      "description": "opl",
+      "type": "AB",
+      "fileName": "optionalab_avatar_66.DfUs7MzeaoXWJ4jWN8zRBmYoY7Q~3D",
+      "fileUrl": "http://144.172.105.169:9002/slots/option3/3/optionalab_avatar_66.DfUs7MzeaoXWJ4jWN8zRBmYoY7Q~3D",
+      "imageUrl": "http://144.172.105.169:9002/slots/option3/3/cover.jpg",
+      "ffthPath": "com.dts.freefireth/Documents/contentcache/Optional/ios/optionalavatarres/gameassetbundles/"
+    },
+    {
+      "id": 4,
+      "name": "OK",
+      "description": "PL",
+      "type": "AB",
+      "fileName": "",
+      "fileUrl": "",
+      "imageUrl": "http://144.172.105.169:9002/slots/option3/4/cover.jpg"
+    }
+  ],
+  "option1Name": "AIM LOCK",
+  "option2Name": "LOCATION",
+  "option3Name": "MOD SKIN",
+  "option4Slots": [
+    {
+      "id": 1,
+      "name": "BYPASS FFTH",
+      "description": "APPLY AFTER LEAVING GAME",
+      "type": "AB",
+      "fileName": "cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "fileUrl": "http://144.172.105.169:9002/slots/option4/1/cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D",
+      "ffthPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles/"
+    },
+    {
+      "id": 2,
+      "name": "BYPASS FF MAX",
+      "description": "APPLY AFTER LEAVING GAME",
+      "type": "AB",
+      "fileName": "",
+      "fileUrl": "",
+      "ffmaxPath": "com.dts.freefiremax/Documents/contentcache/Compulsory/ios/gameassetbundles/"
+    },
+    {
+      "id": 3,
+      "name": "WALL HACK",
+      "description": "INVISIBLE WALL",
+      "type": "AB",
+      "fileName": "",
+      "fileUrl": ""
+    }
+  ],
+  "option4Name": "EXTRA"
+}

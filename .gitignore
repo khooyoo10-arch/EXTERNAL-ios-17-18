@@ -1,0 +1,8 @@
+﻿.git/
+__pycache__/
+*.pyc
+build_output.log
+backend server/IOS INJECTION/slot_files/
+backend server/IOS INJECTION/keys.json
+bankai/zex_keys.json
+zex_keys.json
