@@ -1,55 +1,119 @@
-name: Build ZEX Storage IPA
+name: Build iOS IPA
+
 on:
+  push:
+    branches:
+      - main
+      - master
   workflow_dispatch:
+
 jobs:
   build:
+    name: Build & Package IPA
     runs-on: macos-14
+    permissions:
+      contents: write
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
-      - name: Install deps
-        run: brew install ldid make dpkg
-
-      - name: Clone Theos
+      - name: Install Build Tools
         run: |
-          git clone --recursive https://github.com/theos/theos.git $HOME/theos
+          brew install ldid make dpkg
+
+      - name: Setup Theos
+        run: |
+          export THEOS="$HOME/theos"
           echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
 
-      - name: Setup SDK
+      - name: Setup iOS SDKs
         run: |
-          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
-          mkdir -p $HOME/theos/sdks
-          ln -sf "$SDK" "$HOME/theos/sdks/$(basename $SDK)"
+          export THEOS="$HOME/theos"
+          mkdir -p "$THEOS/sdks"
+          
+          # Download header-complete community SDKs
+          echo "Downloading Theos community SDKs..."
+          curl -fsSL https://github.com/theos/sdks/archive/master.tar.gz -o master.tar.gz
+          TMP_DIR=$(mktemp -d)
+          tar -zxf master.tar.gz -C "$TMP_DIR"
+          cp -r "$TMP_DIR"/sdks-master/*.sdk "$THEOS/sdks/" 2>/dev/null || true
+          rm -rf master.tar.gz "$TMP_DIR"
+          
+          # Link Xcode local SDK
+          XCODE_SDK=$(xcrun --sdk iphoneos --show-sdk-path 2>/dev/null || true)
+          if [ -d "$XCODE_SDK" ]; then
+            echo "Linking Xcode SDK: $XCODE_SDK"
+            ln -sf "$XCODE_SDK" "$THEOS/sdks/$(basename "$XCODE_SDK")"
+            ln -sf "$XCODE_SDK" "$THEOS/sdks/iPhoneOS.sdk"
+            ln -sf "$XCODE_SDK" "$THEOS/sdks/iPhoneOS17.5.sdk"
+          fi
+          
+          echo "Available SDKs:"
+          ls -la "$THEOS/sdks"
 
-      - name: Build dylib
+      - name: Compile Application (bankai)
         run: |
-          export THEOS=$HOME/theos
-          export PATH="$HOME/theos/bin:$(brew --prefix make)/libexec/gnubin:$PATH"
-          cd FilzaSlop-main
-          make clean && make package FINALPACKAGE=1
-          find . -name "FilzaApplySandboxExt.dylib"
+          export THEOS="$HOME/theos"
+          export PATH="$THEOS/bin:$(brew --prefix make)/libexec/gnubin:$PATH"
+          
+          cd bankai
+          make clean
+          make FINALPACKAGE=1
+          
+          echo "Build finished. Finding generated binaries:"
+          find .theos -type f -name "ZEXInjector" || true
 
-      - name: Inject dylib into base IPA
+      - name: Package & Sign IPA
         run: |
-          DYLIB=$(find FilzaSlop-main -name "FilzaApplySandboxExt.dylib" | head -1)
-          echo "Dylib: $DYLIB"
-          BASE="FilzaSlop-main/base_filza.ipa"
-          mkdir -p out
-          unzip -q "$BASE" -d out
-          APP=$(find out/Payload -maxdepth 1 -name "*.app" -type d | head -1)
-          echo "App: $APP"
-          mkdir -p "$APP/Frameworks"
-          cp "$DYLIB" "$APP/Frameworks/FilzaApplySandboxExt.dylib"
-          codesign --remove-signature "$APP/Frameworks/FilzaApplySandboxExt.dylib" || true
-          rm -f "$APP/MCMIdentifiers.plist"
-          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName ZEX Storage" "$APP/Info.plist"
-          /usr/libexec/PlistBuddy -c "Set :CFBundleName ZEX Storage" "$APP/Info.plist"
-          cd out && zip -qry ../ZEXStorage-unsigned.ipa Payload
-          echo "Done: $(du -sh ../ZEXStorage-unsigned.ipa)"
+          APP_DIR=$(find bankai/.theos -type d -name "ZEXInjector.app" | head -n 1)
+          if [ -z "$APP_DIR" ]; then
+            APP_DIR=$(find bankai/.theos -type d -name "*.app" | head -n 1)
+          fi
+          if [ -z "$APP_DIR" ]; then
+            echo "ERROR: Compiled .app bundle not found!"
+            exit 1
+          fi
+          
+          echo "Using app bundle: $APP_DIR"
+          mkdir -p Payload
+          cp -R "$APP_DIR" Payload/ZEXInjector.app
+          
+          # Copy resources
+          if [ -d "bankai/Resources" ]; then
+            echo "Embedding Resources into app bundle..."
+            cp -R bankai/Resources/* Payload/ZEXInjector.app/ 2>/dev/null || true
+          fi
+          
+          # Compile storyboard if ibtool is available
+          if [ -f "bankai/Resources/LaunchScreen.storyboard" ]; then
+            mkdir -p Payload/ZEXInjector.app/LaunchScreen.storyboardc
+            xcrun ibtool --compile Payload/ZEXInjector.app/LaunchScreen.storyboardc \
+              bankai/Resources/LaunchScreen.storyboard 2>&1 || true
+          fi
+          
+          # Copy Info.plist and entitlements
+          if [ -f "bankai/Info.plist" ]; then
+            cp bankai/Info.plist Payload/ZEXInjector.app/Info.plist
+          fi
+          
+          # Sign binary with entitlements using ldid
+          if [ -f "bankai/entitlements.plist" ] && [ -f "Payload/ZEXInjector.app/ZEXInjector" ]; then
+            echo "Signing binary with ldid and entitlements.plist..."
+            ldid -Sbankai/entitlements.plist Payload/ZEXInjector.app/ZEXInjector || true
+          fi
+          
+          # Create IPA package
+          zip -qry JUSTPLAY-FF-External.ipa Payload
+          echo "=== IPA Package Created Successfully ==="
+          ls -lh JUSTPLAY-FF-External.ipa
 
-      - name: Upload IPA
+      - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ZEXStorage-unsigned
-          path: ZEXStorage-unsigned.ipa
+          name: JUSTPLAY-FF-External-IPA
+          path: JUSTPLAY-FF-External.ipa
           retention-days: 30
