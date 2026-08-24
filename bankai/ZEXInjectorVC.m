@@ -93,7 +93,7 @@ static UIView* ZXGlassView(CGFloat radius) {
     v.layer.cornerRadius = radius;
     v.layer.masksToBounds = YES;
     v.layer.borderWidth = 0.8;
-    v.layer.borderColor = ZXBorder.CGColor;
+    v.layer.borderColor = JPBorder.CGColor;
     return v;
 }
 
@@ -295,7 +295,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     _desc = [UILabel new];
     _desc.translatesAutoresizingMaskIntoConstraints = NO;
     _desc.font = [UIFont systemFontOfSize:12 weight:UIFontWeightMedium];
-    _desc.textColor = ZXGray;
+    _desc.textColor = JPGray;
     _desc.numberOfLines = 1;
     [_card addSubview:_desc];
     
@@ -310,12 +310,12 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     _statusLbl = [UILabel new];
     _statusLbl.translatesAutoresizingMaskIntoConstraints = NO;
     _statusLbl.font = [UIFont monospacedSystemFontOfSize:10 weight:UIFontWeightBold];
-    _statusLbl.textColor = ZXGray;
+    _statusLbl.textColor = JPGray;
     [_badgeView addSubview:_statusLbl];
     
     _spinner = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
     _spinner.translatesAutoresizingMaskIntoConstraints = NO;
-    _spinner.color = ZXAmber;
+    _spinner.color = JPAmber;
     _spinner.hidesWhenStopped = YES;
     [_card addSubview:_spinner];
     
@@ -367,7 +367,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     _name.text = s.name;
     _desc.text = s.desc.length ? s.desc : @"Ready for high-speed injection";
     self.sw.on = NO;
-    [self setStatus:@"READY" color:ZXGray];
+    [self setStatus:@"READY" color:JPGray];
     [self setLoading:NO];
     
     if (s.isBypass) {
@@ -377,7 +377,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
         _name.textColor = [UIColor colorWithRed:1.0 green:0.4 blue:0.6 alpha:1.0];
         _sw.onTintColor = [UIColor colorWithRed:1.0 green:0.2 blue:0.45 alpha:1.0];
     } else {
-        _card.layer.borderColor = ZXBorder.CGColor;
+        _card.layer.borderColor = JPBorder.CGColor;
         _card.layer.borderWidth = 0.8;
         _card.backgroundColor = JPCardBg;
         _name.textColor = UIColor.whiteColor;
@@ -387,7 +387,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
 
 - (void)setStatus:(NSString*)st color:(UIColor*)c {
     self.statusLbl.text = [st uppercaseString];
-    self.statusLbl.textColor = c ?: ZXGray;
+    self.statusLbl.textColor = c ?: JPGray;
     self.badgeView.layer.borderColor = [c colorWithAlphaComponent:0.4].CGColor ?: [UIColor colorWithWhite:1 alpha:0.1].CGColor;
     self.badgeView.backgroundColor = [c colorWithAlphaComponent:0.08] ?: [UIColor colorWithWhite:1 alpha:0.04];
 }
@@ -454,7 +454,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     _desc = [UILabel new];
     _desc.translatesAutoresizingMaskIntoConstraints = NO;
     _desc.font = [UIFont systemFontOfSize:12 weight:UIFontWeightMedium];
-    _desc.textColor = ZXGray;
+    _desc.textColor = JPGray;
     [_card addSubview:_desc];
     
     _badgeView = [UIView new];
@@ -468,12 +468,12 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     _statusLbl = [UILabel new];
     _statusLbl.translatesAutoresizingMaskIntoConstraints = NO;
     _statusLbl.font = [UIFont monospacedSystemFontOfSize:10 weight:UIFontWeightBold];
-    _statusLbl.textColor = ZXGray;
+    _statusLbl.textColor = JPGray;
     [_badgeView addSubview:_statusLbl];
     
     _spinner = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
     _spinner.translatesAutoresizingMaskIntoConstraints = NO;
-    _spinner.color = ZXAmber;
+    _spinner.color = JPAmber;
     _spinner.hidesWhenStopped = YES;
     [_card addSubview:_spinner];
     
@@ -549,7 +549,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     _name.text = s.name;
     _desc.text = s.desc.length ? s.desc : @"Visual skin modification";
     self.sw.on = NO;
-    [self setStatus:@"READY" color:ZXGray];
+    [self setStatus:@"READY" color:JPGray];
     [self setLoading:NO];
     _photo.image = nil;
     
@@ -571,7 +571,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
 
 - (void)setStatus:(NSString*)st color:(UIColor*)c {
     self.statusLbl.text = [st uppercaseString];
-    self.statusLbl.textColor = c ?: ZXGray;
+    self.statusLbl.textColor = c ?: JPGray;
     self.badgeView.layer.borderColor = [c colorWithAlphaComponent:0.4].CGColor ?: [UIColor colorWithWhite:1 alpha:0.1].CGColor;
     self.badgeView.backgroundColor = [c colorWithAlphaComponent:0.08] ?: [UIColor colorWithWhite:1 alpha:0.04];
 }
@@ -903,7 +903,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     if (!key.length) {
         ZXHapticNotification(UINotificationFeedbackTypeWarning);
         _msgLbl.text = @"> Error: Please enter a license key";
-        _msgLbl.textColor = ZXAmber;
+        _msgLbl.textColor = JPAmber;
         [self shakeCard];
         return;
     }
@@ -926,7 +926,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     [_spinner startAnimating];
     _authBtn.enabled = NO;
     _msgLbl.text = @"> Connecting to secure node...";
-    _msgLbl.textColor = ZXGray;
+    _msgLbl.textColor = JPGray;
     
     NSString *url = [NSString stringWithFormat:@"%@/verify?key=%@&device=%@", kServerBase,
         [key stringByAddingPercentEncodingWithAllowedCharacters:NSCharacterSet.URLQueryAllowedCharacterSet], devID];
@@ -1050,10 +1050,10 @@ static UIImage* ZXFixOrientation(UIImage *src) {
 
 - (void)loadConfig {
     _connLbl.text = @"CONNECTING...";
-    _connLbl.textColor = ZXGray;
+    _connLbl.textColor = JPGray;
     _headerConn.text = @"Connecting";
-    _headerConn.textColor = ZXGray;
-    _connDot.backgroundColor = ZXAmber;
+    _headerConn.textColor = JPGray;
+    _connDot.backgroundColor = JPAmber;
     
     [ZXConfig fetch:^(ZXConfig *c, NSError *e) {
         if (!c) {
@@ -1087,7 +1087,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
 - (void)doInject:(ZXSlot*)slot dir:(NSString*)dir optNum:(NSInteger)opt ip:(NSIndexPath*)ip {
     ZXSlotCell *cell = (ZXSlotCell*)[_tv cellForRowAtIndexPath:ip];
     [cell setLoading:YES];
-    [cell setStatus:@"DOWNLOADING..." color:ZXAmber];
+    [cell setStatus:@"DOWNLOADING..." color:JPAmber];
     
     NSString *autoUrl = [NSString stringWithFormat:@"%@/slot-file/%ld/%ld", kServerBase, (long)opt, (long)slot.slotId];
     NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:autoUrl]];
@@ -1166,7 +1166,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
 - (void)doInjectPhoto:(ZXSlot*)slot dir:(NSString*)dir optNum:(NSInteger)opt ip:(NSIndexPath*)ip {
     ZXPhotoCell *cell = (ZXPhotoCell*)[_tv cellForRowAtIndexPath:ip];
     [cell setLoading:YES];
-    [cell setStatus:@"DOWNLOADING..." color:ZXAmber];
+    [cell setStatus:@"DOWNLOADING..." color:JPAmber];
     
     NSString *autoUrl = [NSString stringWithFormat:@"%@/slot-file/%ld/%ld", kServerBase, (long)opt, (long)slot.slotId];
     NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:autoUrl]];
@@ -1333,7 +1333,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
             } else {
                 ZXPhotoCell *c2 = (ZXPhotoCell*)[svc->_tv cellForRowAtIndexPath:cIP];
                 c2.sw.on = NO;
-                [c2 setStatus:@"NO PATH CONFIGURED" color:ZXAmber];
+                [c2 setStatus:@"NO PATH CONFIGURED" color:JPAmber];
             }
         };
         return cell;
@@ -1379,7 +1379,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
         } else {
             ZXSlotCell *c2 = (ZXSlotCell*)[svc->_tv cellForRowAtIndexPath:cIP];
             c2.sw.on = NO;
-            [c2 setStatus:@"NO PATH CONFIGURED" color:ZXAmber];
+            [c2 setStatus:@"NO PATH CONFIGURED" color:JPAmber];
         }
     };
     return cell;
@@ -1398,7 +1398,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     for (NSInteger i = 0; i < (NSInteger)_tabBtns.count; i++) {
         UIButton *b = (UIButton*)_tabBtns[i];
         BOOL sel = (i == idx);
-        [b setTitleColor:sel ? UIColor.whiteColor : ZXGray forState:UIControlStateNormal];
+        [b setTitleColor:sel ? UIColor.whiteColor : JPGray forState:UIControlStateNormal];
         b.titleLabel.font = [UIFont systemFontOfSize:11 weight:sel ? UIFontWeightBold : UIFontWeightRegular];
     }
     
@@ -1419,7 +1419,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     BOOL nowMuted = !ZXIsSoundMuted();
     ZXSetSoundMuted(nowMuted);
     [_soundBtn setImage:[UIImage systemImageNamed:nowMuted ? @"speaker.slash.fill" : @"speaker.wave.2.fill"] forState:UIControlStateNormal];
-    _soundBtn.tintColor = nowMuted ? ZXGrayDim : JPRed;
+    _soundBtn.tintColor = nowMuted ? JPGrayDim : JPRed;
 }
 
 - (void)openTG {
@@ -1481,21 +1481,21 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     _soundBtn = [UIButton buttonWithType:UIButtonTypeSystem];
     _soundBtn.translatesAutoresizingMaskIntoConstraints = NO;
     [_soundBtn setImage:[UIImage systemImageNamed:ZXIsSoundMuted() ? @"speaker.slash.fill" : @"speaker.wave.2.fill"] forState:UIControlStateNormal];
-    _soundBtn.tintColor = ZXIsSoundMuted() ? ZXGrayDim : JPRed;
+    _soundBtn.tintColor = ZXIsSoundMuted() ? JPGrayDim : JPRed;
     [_soundBtn addTarget:self action:@selector(toggleSound) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:_soundBtn];
     
     UIButton *tgBtn = [UIButton buttonWithType:UIButtonTypeSystem];
     tgBtn.translatesAutoresizingMaskIntoConstraints = NO;
     [tgBtn setImage:[UIImage systemImageNamed:@"paperplane.fill"] forState:UIControlStateNormal];
-    tgBtn.tintColor = ZXCyan;
+    tgBtn.tintColor = JPCyan;
     [tgBtn addTarget:self action:@selector(openTG) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:tgBtn];
     
     UIButton *logoutBtn = [UIButton buttonWithType:UIButtonTypeSystem];
     logoutBtn.translatesAutoresizingMaskIntoConstraints = NO;
     [logoutBtn setImage:[UIImage systemImageNamed:@"rectangle.portrait.and.arrow.right"] forState:UIControlStateNormal];
-    logoutBtn.tintColor = ZXGray;
+    logoutBtn.tintColor = JPGray;
     [logoutBtn addTarget:self action:@selector(promptLogout) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:logoutBtn];
     
@@ -1592,7 +1592,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
         NSMutableAttributedString *ta = [[NSMutableAttributedString alloc] initWithString:tt[i]];
         [ta addAttribute:NSKernAttributeName value:@1.0 range:NSMakeRange(0, ((NSString*)tt[i]).length)];
         [tb setAttributedTitle:ta forState:UIControlStateNormal];
-        [tb setTitleColor:(i == 0 ? UIColor.whiteColor : ZXGray) forState:UIControlStateNormal];
+        [tb setTitleColor:(i == 0 ? UIColor.whiteColor : JPGray) forState:UIControlStateNormal];
         tb.titleLabel.font = [UIFont systemFontOfSize:11 weight:(i == 0 ? UIFontWeightBold : UIFontWeightRegular)];
         tb.tag = i;
         [tb addTarget:self action:@selector(tabTap:) forControlEvents:UIControlEventTouchUpInside];
