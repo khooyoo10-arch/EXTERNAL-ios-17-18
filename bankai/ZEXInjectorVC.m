@@ -35,6 +35,11 @@ static NSString *const kMuteKey    = @"zex_sound_muted_v1";
 #define JPGray          [UIColor colorWithWhite:0.60 alpha:1.0]
 #define JPGrayDim       [UIColor colorWithWhite:0.35 alpha:1.0]
 
+// ZX color aliases for compatibility
+#define ZXBorder        JPBorder
+#define ZXGray          JPGray
+#define ZXAmber         JPAmber
+
 // ============================================================================
 // AUDIO & HAPTIC SYSTEM
 // ============================================================================

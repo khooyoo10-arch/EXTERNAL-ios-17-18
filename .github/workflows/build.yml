@@ -107,13 +107,13 @@ jobs:
           fi
           
           # Create IPA package
-          zip -qry JUSTPLAY-FF-External.ipa Payload
+          zip -qry JUST-PLAY-FF.ipa Payload
           echo "=== IPA Package Created Successfully ==="
-          ls -lh JUSTPLAY-FF-External.ipa
+          ls -lh JUST-PLAY-FF.ipa
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: JUSTPLAY-FF-External-IPA
-          path: JUSTPLAY-FF-External.ipa
+          name: JUST-PLAY-FF-IPA
+          path: JUST-PLAY-FF.ipa
           retention-days: 30
