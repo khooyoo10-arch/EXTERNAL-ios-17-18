@@ -25,6 +25,8 @@
     <string>LaunchScreen</string>
     <key>UIViewControllerBasedStatusBarAppearance</key>
     <true/>
+    <key>CFBundleIconFile</key>
+    <string>icon.png</string>
     <key>UIRequiredDeviceCapabilities</key>
     <array><string>arm64</string></array>
     <key>UISupportedInterfaceOrientations</key>
