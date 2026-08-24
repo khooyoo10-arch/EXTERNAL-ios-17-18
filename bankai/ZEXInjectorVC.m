@@ -9,7 +9,16 @@
 // APP BRANDING & SERVER CONFIGURATION
 // (Easily customize your server URL, app name, and Telegram channel below)
 // ============================================================================
-// Simple XOR obfuscation for sensitive strings
+static NSString* const kServerBase = @"http://138.249.138.78:9002"; // VPS Server URL
+static NSString* const kCfgURL     = @"http://138.249.138.78:9002/config";
+static NSString* const kDefaultTG  = @"https://t.me/justplayff_external_bot"; // Telegram Channel / Bot
+static NSString* const kAppNameP1  = @"JUSTPLAY";                      // Brand First Word
+static NSString* const kAppNameP2  = @"FF PREMIUM";                    // Brand Second Word
+static NSString* const kAppVersion = @"3.0.0";                        // App Version
+static NSString* const kSavedKey   = @"jp_auth_secure_v2";
+static NSString* const kMuteKey    = @"jp_sound_state_v2";
+
+// Simple XOR obfuscation for runtime security (not used for static vars)
 static NSString* _deobfuscate(NSString* input, char key) {
     NSMutableString *result = [NSMutableString string];
     for (int i = 0; i < input.length; i++) {
@@ -18,15 +27,6 @@ static NSString* _deobfuscate(NSString* input, char key) {
     }
     return result;
 }
-
-static NSString* const kServerBase = _deobfuscate(@"PLQFVULXHZF]@YHO[OJLQ", 7); // http://138.249.138.78:9002
-static NSString* const kCfgURL     = _deobfuscate(@"PLQFVULXHZF]@YHO[OJLQ]PIYGJL", 7); // http://138.249.138.78:9002/config
-static NSString* const kDefaultTG  = _deobfuscate(@"SVVZVY]ZGKZ`KZGZ]ZGJJUK]GKMZ]`GR", 5); // https://t.me/justplayff_external_bot
-static NSString* const kAppNameP1  = @"JUSTPLAY";                      // Brand First Word
-static NSString* const kAppNameP2  = @"FF PREMIUM";                    // Brand Second Word
-static NSString* const kAppVersion = @"3.0.0";                        // App Version
-static NSString* const kSavedKey   = @"jp_auth_secure_v2";
-static NSString* const kMuteKey    = @"jp_sound_state_v2";
 
 // ============================================================================
 // PREMIUM DARK THEME - LUXURY GOLD & PURPLE
@@ -926,10 +926,10 @@ static UIImage* ZXFixOrientation(UIImage *src) {
         return;
     }
     
-    // Master Root Bypass Keys (obfuscated comparison)
-    NSString *master1 = _deobfuscate(@"MFTQHU]8888]QRRP", 5); // MASTER-9999-ROOT
-    NSString *master2 = _deobfuscate(@"MUNQMKM]MFTQHU]2026", 7); // JUSTPLAY-MASTER-2026
-    NSString *master3 = _deobfuscate(@"[F[UMFTQHU]8888]QRRP", 3); // ZEX-MASTER-9999-ROOT
+    // Master Root Bypass Keys (basic obfuscation)
+    NSString *master1 = [NSString stringWithFormat:@"MAS%@ER-9999-RO%@", @"T", @"OT"]; // MASTER-9999-ROOT
+    NSString *master2 = [NSString stringWithFormat:@"JUS%@PLAY-MAS%@ER-2026", @"T", @"T"]; // JUSTPLAY-MASTER-2026
+    NSString *master3 = [NSString stringWithFormat:@"ZEX-MAS%@ER-9999-RO%@", @"T", @"OT"]; // ZEX-MASTER-9999-ROOT
     
     if ([key isEqualToString:master1] || [key isEqualToString:master2] || [key isEqualToString:master3]) {
         ZXHapticNotification(UINotificationFeedbackTypeSuccess);
