@@ -45,9 +45,9 @@ for i in (1, 2): (RESTORE / f"restore{i}").mkdir(parents=True, exist_ok=True)
 def init_files():
     if not CFGF.exists():
         CFGF.write_text(json.dumps({
-            "version": "2.8.0",
+            "version": "3.0.0",
             "telegram": "https://t.me/justplayff_external_bot",
-            "appName": "JUSTPLAY FF EXTERNAL",
+            "appName": "JUSTPLAY FF PREMIUM",
             "typeA": {"name": "Type A", "mcmFolder": "[MHA-C2] App Data"},
             "typeB": {"name": "Type B", "mcmFolder": "[MHA-C12] System Data"},
             "option1Name": "AIM LOCK",

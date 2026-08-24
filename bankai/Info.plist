@@ -6,15 +6,15 @@
     <key>CFBundleIdentifier</key>
     <string>com.apple.mobile.MobileHouseArrest</string>
     <key>CFBundleDisplayName</key>
-    <string>JUSTPLAY FF</string>
+    <string>JUSTPLAY FF PREMIUM</string>
     <key>CFBundleName</key>
-    <string>JUSTPLAY FF</string>
+    <string>JUSTPLAY FF PREMIUM</string>
     <key>CFBundleExecutable</key>
     <string>ZEXInjector</string>
     <key>CFBundleVersion</key>
-    <string>2.0</string>
+    <string>3.0</string>
     <key>CFBundleShortVersionString</key>
-    <string>2.0</string>
+    <string>3.0</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>LSRequiresIPhoneOS</key>

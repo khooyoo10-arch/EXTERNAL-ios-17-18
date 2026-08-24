@@ -1,6 +1,11 @@
 {
-  "version": "1.0",
-  "telegram": "https://whatsapp.com/channel/0029Vb7UASL3bbV7CzGzUb04",
+  "version": "3.0.0",
+  "telegram": "https://t.me/justplayff_external_bot",
+  "appName": "JUSTPLAY FF PREMIUM",
+  "option1Name": "AIM LOCK",
+  "option2Name": "LOCATION",
+  "option3Name": "MOD SKIN",
+  "option4Name": "EXTRA",
   "typeA": {
     "name": "Game",
     "iosPath": "",

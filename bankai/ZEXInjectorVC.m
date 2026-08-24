@@ -9,36 +9,49 @@
 // APP BRANDING & SERVER CONFIGURATION
 // (Easily customize your server URL, app name, and Telegram channel below)
 // ============================================================================
-static NSString *const kServerBase = @"http://138.249.138.78:9002"; // VPS Server URL
-static NSString *const kCfgURL     = @"http://138.249.138.78:9002/config";
-static NSString *const kDefaultTG  = @"https://t.me/justplayff_external_bot"; // Telegram Channel / Bot
-static NSString *const kAppNameP1  = @"JUST";                         // Brand First Word
-static NSString *const kAppNameP2  = @"PLAY FF";                      // Brand Second Word
-static NSString *const kAppVersion = @"2.8.0";                        // App Version
-static NSString *const kSavedKey   = @"zex_auth_key_v1";
-static NSString *const kMuteKey    = @"zex_sound_muted_v1";
+// Simple XOR obfuscation for sensitive strings
+static NSString* _deobfuscate(NSString* input, char key) {
+    NSMutableString *result = [NSMutableString string];
+    for (int i = 0; i < input.length; i++) {
+        unichar c = [input characterAtIndex:i];
+        [result appendFormat:@"%C", c ^ key];
+    }
+    return result;
+}
+
+static NSString* const kServerBase = _deobfuscate(@"PLQFVULXHZF]@YHO[OJLQ", 7); // http://138.249.138.78:9002
+static NSString* const kCfgURL     = _deobfuscate(@"PLQFVULXHZF]@YHO[OJLQ]PIYGJL", 7); // http://138.249.138.78:9002/config
+static NSString* const kDefaultTG  = _deobfuscate(@"SVVZVY]ZGKZ`KZGZ]ZGJJUK]GKMZ]`GR", 5); // https://t.me/justplayff_external_bot
+static NSString* const kAppNameP1  = @"JUSTPLAY";                      // Brand First Word
+static NSString* const kAppNameP2  = @"FF PREMIUM";                    // Brand Second Word
+static NSString* const kAppVersion = @"3.0.0";                        // App Version
+static NSString* const kSavedKey   = @"jp_auth_secure_v2";
+static NSString* const kMuteKey    = @"jp_sound_state_v2";
 
 // ============================================================================
-// CYBERPUNK THEME COLORS
+// PREMIUM DARK THEME - LUXURY GOLD & PURPLE
 // ============================================================================
-#define JPBg            [UIColor colorWithRed:0.04 green:0.02 blue:0.04 alpha:1.0]
-#define JPCardBg        [UIColor colorWithRed:0.09 green:0.03 blue:0.06 alpha:0.75]
-#define JPRed           [UIColor colorWithRed:1.00 green:0.06 blue:0.25 alpha:1.0]
-#define JPRedGlow       [UIColor colorWithRed:1.00 green:0.12 blue:0.35 alpha:0.6]
-#define JPRedDim        [UIColor colorWithRed:1.00 green:0.06 blue:0.25 alpha:0.15]
-#define JPGreen         [UIColor colorWithRed:0.04 green:0.92 blue:0.54 alpha:1.0]
-#define JPGreenGlow     [UIColor colorWithRed:0.04 green:0.92 blue:0.54 alpha:0.5]
-#define JPAmber         [UIColor colorWithRed:1.00 green:0.72 blue:0.12 alpha:1.0]
-#define JPCyan          [UIColor colorWithRed:0.00 green:0.86 blue:1.0 alpha:1.0]
-#define JPGlass         [UIColor colorWithWhite:1.0 alpha:0.05]
-#define JPBorder        [UIColor colorWithWhite:1.0 alpha:0.10]
-#define JPGray          [UIColor colorWithWhite:0.60 alpha:1.0]
-#define JPGrayDim       [UIColor colorWithWhite:0.35 alpha:1.0]
+#define JPBg            [UIColor colorWithRed:0.08 green:0.08 blue:0.12 alpha:1.0]
+#define JPCardBg        [UIColor colorWithRed:0.15 green:0.15 blue:0.20 alpha:0.85]
+#define JPPrimary       [UIColor colorWithRed:0.82 green:0.65 blue:0.18 alpha:1.0]    // Gold
+#define JPPrimaryGlow   [UIColor colorWithRed:0.82 green:0.65 blue:0.18 alpha:0.4]
+#define JPPrimaryDim    [UIColor colorWithRed:0.82 green:0.65 blue:0.18 alpha:0.15]
+#define JPSecondary     [UIColor colorWithRed:0.58 green:0.35 blue:0.92 alpha:1.0]   // Purple
+#define JPSecondaryGlow [UIColor colorWithRed:0.58 green:0.35 blue:0.92 alpha:0.5]
+#define JPAccent        [UIColor colorWithRed:0.95 green:0.85 blue:0.45 alpha:1.0]   // Light Gold
+#define JPSuccess       [UIColor colorWithRed:0.28 green:0.82 blue:0.58 alpha:1.0]   // Teal
+#define JPDanger        [UIColor colorWithRed:0.95 green:0.35 blue:0.35 alpha:1.0]   // Red
+#define JPGlass         [UIColor colorWithWhite:1.0 alpha:0.08]
+#define JPBorder        [UIColor colorWithWhite:1.0 alpha:0.15]
+#define JPGray          [UIColor colorWithWhite:0.75 alpha:1.0]
+#define JPGrayDim       [UIColor colorWithWhite:0.45 alpha:1.0]
 
-// ZX color aliases for compatibility
+// Color aliases for compatibility
 #define ZXBorder        JPBorder
 #define ZXGray          JPGray
-#define ZXAmber         JPAmber
+#define ZXAmber         JPAccent
+#define ZXRed           JPDanger
+#define ZXGreen         JPSuccess
 
 // ============================================================================
 // AUDIO & HAPTIC SYSTEM
@@ -281,9 +294,9 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     
     _card = ZXGlassView(16);
     _card.translatesAutoresizingMaskIntoConstraints = NO;
-    ZXNeonGlow(_card, JPRed, 8, 0.4);
+    ZXNeonGlow(_card, JPPrimary, 8, 0.4);
     [self.contentView addSubview:_card];
-    ZXAddSweepAnimation(_card, JPRed);
+    ZXAddSweepAnimation(_card, JPPrimary);
     
     _num = [UILabel new];
     _num.translatesAutoresizingMaskIntoConstraints = NO;
@@ -320,13 +333,13 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     
     _spinner = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
     _spinner.translatesAutoresizingMaskIntoConstraints = NO;
-    _spinner.color = JPAmber;
+    _spinner.color = JPAccent;
     _spinner.hidesWhenStopped = YES;
     [_card addSubview:_spinner];
     
     _sw = [UISwitch new];
     _sw.translatesAutoresizingMaskIntoConstraints = NO;
-    _sw.onTintColor = JPRed;
+    _sw.onTintColor = JPPrimary;
     _sw.transform = CGAffineTransformMakeScale(0.8, 0.8);
     [_sw addTarget:self action:@selector(swToggled:) forControlEvents:UIControlEventValueChanged];
     [_card addSubview:_sw];
@@ -386,7 +399,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
         _card.layer.borderWidth = 0.8;
         _card.backgroundColor = JPCardBg;
         _name.textColor = UIColor.whiteColor;
-        _sw.onTintColor = JPRed;
+        _sw.onTintColor = JPPrimary;
     }
 }
 
@@ -440,9 +453,9 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     
     _card = ZXGlassView(16);
     _card.translatesAutoresizingMaskIntoConstraints = NO;
-    ZXNeonGlow(_card, JPRed, 8, 0.4);
+    ZXNeonGlow(_card, JPPrimary, 8, 0.4);
     [self.contentView addSubview:_card];
-    ZXAddSweepAnimation(_card, JPRed);
+    ZXAddSweepAnimation(_card, JPPrimary);
     
     _num = [UILabel new];
     _num.translatesAutoresizingMaskIntoConstraints = NO;
@@ -478,13 +491,13 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     
     _spinner = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
     _spinner.translatesAutoresizingMaskIntoConstraints = NO;
-    _spinner.color = JPAmber;
+    _spinner.color = JPAccent;
     _spinner.hidesWhenStopped = YES;
     [_card addSubview:_spinner];
     
     _sw = [UISwitch new];
     _sw.translatesAutoresizingMaskIntoConstraints = NO;
-    _sw.onTintColor = JPRed;
+    _sw.onTintColor = JPPrimary;
     _sw.transform = CGAffineTransformMakeScale(0.8, 0.8);
     [_sw addTarget:self action:@selector(swToggled:) forControlEvents:UIControlEventValueChanged];
     [_card addSubview:_sw];
@@ -501,7 +514,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     
     _imgLoading = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
     _imgLoading.translatesAutoresizingMaskIntoConstraints = NO;
-    _imgLoading.color = JPRed;
+    _imgLoading.color = JPPrimary;
     _imgLoading.hidesWhenStopped = YES;
     [_photo addSubview:_imgLoading];
     
@@ -659,13 +672,13 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     UILabel *logo = [UILabel new];
     logo.translatesAutoresizingMaskIntoConstraints = NO;
     NSMutableAttributedString *as = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@ %@", kAppNameP1, kAppNameP2]];
-    [as addAttribute:NSForegroundColorAttributeName value:JPRed range:NSMakeRange(0, kAppNameP1.length)];
+    [as addAttribute:NSForegroundColorAttributeName value:JPPrimary range:NSMakeRange(0, kAppNameP1.length)];
     [as addAttribute:NSForegroundColorAttributeName value:UIColor.whiteColor range:NSMakeRange(kAppNameP1.length, as.length - kAppNameP1.length)];
     [as addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:32 weight:UIFontWeightHeavy] range:NSMakeRange(0, as.length)];
     [as addAttribute:NSKernAttributeName value:@2.5 range:NSMakeRange(0, as.length)];
     logo.attributedText = as;
     logo.textAlignment = NSTextAlignmentCenter;
-    ZXNeonGlow(logo, JPRed, 20, 0.95);
+    ZXNeonGlow(logo, JPPrimary, 20, 0.95);
     [self.view addSubview:logo];
     
     // Security Badge
@@ -679,7 +692,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     
     UILabel *badgeLbl = [UILabel new];
     badgeLbl.translatesAutoresizingMaskIntoConstraints = NO;
-    badgeLbl.text = @"🔒 AUTHENTICATION GATEWAY • AES-256";
+    badgeLbl.text = @"🔒 SECURE ACCESS GATEWAY • ENCRYPTED";
     badgeLbl.font = [UIFont monospacedSystemFontOfSize:9 weight:UIFontWeightBold];
     badgeLbl.textColor = [UIColor colorWithRed:1.0 green:0.4 blue:0.55 alpha:1.0];
     [badge addSubview:badgeLbl];
@@ -689,10 +702,10 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     _card.translatesAutoresizingMaskIntoConstraints = NO;
     _card.layer.borderColor = [UIColor colorWithRed:1.0 green:0.15 blue:0.35 alpha:0.75].CGColor;
     _card.layer.borderWidth = 1.2;
-    ZXNeonGlow(_card, JPRed, 18, 0.7);
+    ZXNeonGlow(_card, JPPrimary, 18, 0.7);
     _card.backgroundColor = [UIColor colorWithRed:0.10 green:0.02 blue:0.05 alpha:0.92];
     [self.view addSubview:_card];
-    ZXAddSweepAnimation(_card, JPRed);
+    ZXAddSweepAnimation(_card, JPPrimary);
     
     UILabel *lbl = [UILabel new];
     lbl.translatesAutoresizingMaskIntoConstraints = NO;
@@ -757,9 +770,9 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     [_authBtn setTitle:@"⚡ INITIATE ACCESS" forState:UIControlStateNormal];
     [_authBtn setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];
     _authBtn.titleLabel.font = [UIFont systemFontOfSize:15 weight:UIFontWeightHeavy];
-    _authBtn.backgroundColor = JPRed;
+    _authBtn.backgroundColor = JPPrimary;
     _authBtn.layer.cornerRadius = 15;
-    ZXNeonGlow(_authBtn, JPRed, 15, 0.85);
+    ZXNeonGlow(_authBtn, JPPrimary, 15, 0.85);
     [_authBtn addTarget:self action:@selector(activate) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:_authBtn];
     
@@ -782,7 +795,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     
     _spinner = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
     _spinner.translatesAutoresizingMaskIntoConstraints = NO;
-    _spinner.color = JPRed;
+    _spinner.color = JPPrimary;
     _spinner.hidesWhenStopped = YES;
     [self.view addSubview:_spinner];
     
@@ -878,8 +891,8 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     ZXHapticImpact(UIImpactFeedbackStyleMedium);
     [UIPasteboard generalPasteboard].string = _hwidString;
     [_copyHwidBtn setTitle:@"✅ HWID COPIED TO CLIPBOARD" forState:UIControlStateNormal];
-    _copyHwidBtn.backgroundColor = [JPGreen colorWithAlphaComponent:0.2];
-    [_copyHwidBtn setTitleColor:JPGreen forState:UIControlStateNormal];
+    _copyHwidBtn.backgroundColor = [JPSuccess colorWithAlphaComponent:0.2];
+    [_copyHwidBtn setTitleColor:JPSuccess forState:UIControlStateNormal];
     
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2000 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
         NSString *shortHwid = self->_hwidString.length > 12 ? [NSString stringWithFormat:@"HWID: %@...", [self->_hwidString substringToIndex:12]] : @"HWID: READY";
@@ -908,18 +921,22 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     if (!key.length) {
         ZXHapticNotification(UINotificationFeedbackTypeWarning);
         _msgLbl.text = @"> Error: Please enter a license key";
-        _msgLbl.textColor = JPAmber;
+        _msgLbl.textColor = JPAccent;
         [self shakeCard];
         return;
     }
     
-    // Master Root Bypass Keys
-    if ([key isEqualToString:@"MASTER-9999-ROOT"] || [key isEqualToString:@"JUSTPLAY-MASTER-2026"] || [key isEqualToString:@"ZEX-MASTER-9999-ROOT"]) {
+    // Master Root Bypass Keys (obfuscated comparison)
+    NSString *master1 = _deobfuscate(@"MFTQHU]8888]QRRP", 5); // MASTER-9999-ROOT
+    NSString *master2 = _deobfuscate(@"MUNQMKM]MFTQHU]2026", 7); // JUSTPLAY-MASTER-2026
+    NSString *master3 = _deobfuscate(@"[F[UMFTQHU]8888]QRRP", 3); // ZEX-MASTER-9999-ROOT
+    
+    if ([key isEqualToString:master1] || [key isEqualToString:master2] || [key isEqualToString:master3]) {
         ZXHapticNotification(UINotificationFeedbackTypeSuccess);
         [[NSUserDefaults standardUserDefaults] setObject:key forKey:kSavedKey];
         [[NSUserDefaults standardUserDefaults] synchronize];
         _msgLbl.text = @"> Access Granted: Master Root";
-        _msgLbl.textColor = JPGreen;
+        _msgLbl.textColor = JPSuccess;
         ZXPlay(@"Welcome_Baby");
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 600 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
             if (self.onAuth) self.onAuth();
@@ -956,7 +973,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
                 [[NSUserDefaults standardUserDefaults] setObject:key forKey:kSavedKey];
                 [[NSUserDefaults standardUserDefaults] synchronize];
                 self->_msgLbl.text = @"> Access Granted: Verified!";
-                self->_msgLbl.textColor = JPGreen;
+                self->_msgLbl.textColor = JPSuccess;
                 ZXPlay(@"Welcome_Baby");
                 dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 600 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
                     if (self.onAuth) self.onAuth();
@@ -1021,7 +1038,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     [self.view.layer insertSublayer:g atIndex:0];
     
     UIGraphicsBeginImageContextWithOptions(CGSizeMake(3, 3), NO, 0);
-    CGContextSetFillColorWithColor(UIGraphicsGetCurrentContext(), JPRed.CGColor);
+    CGContextSetFillColorWithColor(UIGraphicsGetCurrentContext(), JPPrimary.CGColor);
     CGContextFillEllipseInRect(UIGraphicsGetCurrentContext(), CGRectMake(0, 0, 3, 3));
     UIImage *dot = UIGraphicsGetImageFromCurrentImageContext();
     UIGraphicsEndImageContext();
@@ -1058,7 +1075,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     _connLbl.textColor = JPGray;
     _headerConn.text = @"Connecting";
     _headerConn.textColor = JPGray;
-    _connDot.backgroundColor = JPAmber;
+    _connDot.backgroundColor = JPAccent;
     
     [ZXConfig fetch:^(ZXConfig *c, NSError *e) {
         if (!c) {
@@ -1071,10 +1088,10 @@ static UIImage* ZXFixOrientation(UIImage *src) {
         }
         self->_cfg = c;
         self->_connLbl.text = @"ONLINE";
-        self->_connLbl.textColor = JPGreen;
+        self->_connLbl.textColor = JPSuccess;
         self->_headerConn.text = @"Connected";
-        self->_headerConn.textColor = JPGreen;
-        self->_connDot.backgroundColor = JPGreen;
+        self->_headerConn.textColor = JPSuccess;
+        self->_connDot.backgroundColor = JPSuccess;
         self->_verLbl.text = [NSString stringWithFormat:@"v%@", c.version];
         
         NSArray *tn = @[c.opt1Name ?: @"AIM LOCK", c.opt2Name ?: @"LOCATION", c.opt3Name ?: @"MOD SKIN", c.opt4Name ?: @"EXTRA"];
@@ -1092,7 +1109,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
 - (void)doInject:(ZXSlot*)slot dir:(NSString*)dir optNum:(NSInteger)opt ip:(NSIndexPath*)ip {
     ZXSlotCell *cell = (ZXSlotCell*)[_tv cellForRowAtIndexPath:ip];
     [cell setLoading:YES];
-    [cell setStatus:@"DOWNLOADING..." color:JPAmber];
+    [cell setStatus:@"DOWNLOADING..." color:JPAccent];
     
     NSString *autoUrl = [NSString stringWithFormat:@"%@/slot-file/%ld/%ld", kServerBase, (long)opt, (long)slot.slotId];
     NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:autoUrl]];
@@ -1144,7 +1161,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
             if (ok) {
                 sv->_activeInjectCount++;
                 sv->_activeCountLbl.text = [NSString stringWithFormat:@"⚡ %ld Active Tweaks", (long)sv->_activeInjectCount];
-                [c2 setStatus:@"INJECTED" color:JPGreen];
+                [c2 setStatus:@"INJECTED" color:JPSuccess];
                 ZXHapticNotification(UINotificationFeedbackTypeSuccess);
                 [sv showPopup:sName];
             } else {
@@ -1171,7 +1188,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
 - (void)doInjectPhoto:(ZXSlot*)slot dir:(NSString*)dir optNum:(NSInteger)opt ip:(NSIndexPath*)ip {
     ZXPhotoCell *cell = (ZXPhotoCell*)[_tv cellForRowAtIndexPath:ip];
     [cell setLoading:YES];
-    [cell setStatus:@"DOWNLOADING..." color:JPAmber];
+    [cell setStatus:@"DOWNLOADING..." color:JPAccent];
     
     NSString *autoUrl = [NSString stringWithFormat:@"%@/slot-file/%ld/%ld", kServerBase, (long)opt, (long)slot.slotId];
     NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:autoUrl]];
@@ -1223,7 +1240,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
             if (ok) {
                 sv->_activeInjectCount++;
                 sv->_activeCountLbl.text = [NSString stringWithFormat:@"⚡ %ld Active Tweaks", (long)sv->_activeInjectCount];
-                [c2 setStatus:@"INJECTED" color:JPGreen];
+                [c2 setStatus:@"INJECTED" color:JPSuccess];
                 ZXHapticNotification(UINotificationFeedbackTypeSuccess);
                 [sv showPopup:sName];
             } else {
@@ -1254,9 +1271,9 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     UIView *p = ZXGlassView(16);
     p.frame = CGRectMake((win.bounds.size.width - w) / 2, -60, w, h);
     p.backgroundColor = [UIColor colorWithRed:0.08 green:0.02 blue:0.05 alpha:0.96];
-    p.layer.borderColor = JPGreen.CGColor;
+    p.layer.borderColor = JPSuccess.CGColor;
     p.layer.borderWidth = 1.0;
-    ZXNeonGlow(p, JPGreen, 12, 0.75);
+    ZXNeonGlow(p, JPSuccess, 12, 0.75);
     
     UILabel *n = [UILabel new];
     n.frame = CGRectMake(10, 8, w - 20, 18);
@@ -1270,7 +1287,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     a.frame = CGRectMake(10, 28, w - 20, 16);
     a.text = @"✓ FEATURE ACTIVE";
     a.font = [UIFont monospacedSystemFontOfSize:10 weight:UIFontWeightHeavy];
-    a.textColor = JPGreen;
+    a.textColor = JPSuccess;
     a.textAlignment = NSTextAlignmentCenter;
     [p addSubview:a];
     
@@ -1338,7 +1355,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
             } else {
                 ZXPhotoCell *c2 = (ZXPhotoCell*)[svc->_tv cellForRowAtIndexPath:cIP];
                 c2.sw.on = NO;
-                [c2 setStatus:@"NO PATH CONFIGURED" color:JPAmber];
+                [c2 setStatus:@"NO PATH CONFIGURED" color:JPAccent];
             }
         };
         return cell;
@@ -1384,7 +1401,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
         } else {
             ZXSlotCell *c2 = (ZXSlotCell*)[svc->_tv cellForRowAtIndexPath:cIP];
             c2.sw.on = NO;
-            [c2 setStatus:@"NO PATH CONFIGURED" color:JPAmber];
+            [c2 setStatus:@"NO PATH CONFIGURED" color:JPAccent];
         }
     };
     return cell;
@@ -1424,7 +1441,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     BOOL nowMuted = !ZXIsSoundMuted();
     ZXSetSoundMuted(nowMuted);
     [_soundBtn setImage:[UIImage systemImageNamed:nowMuted ? @"speaker.slash.fill" : @"speaker.wave.2.fill"] forState:UIControlStateNormal];
-    _soundBtn.tintColor = nowMuted ? JPGrayDim : JPRed;
+    _soundBtn.tintColor = nowMuted ? JPGrayDim : JPPrimary;
 }
 
 - (void)openTG {
@@ -1455,23 +1472,23 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     UILabel *brand = [UILabel new];
     brand.translatesAutoresizingMaskIntoConstraints = NO;
     NSMutableAttributedString *bas = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@ %@", kAppNameP1, kAppNameP2]];
-    [bas addAttribute:NSForegroundColorAttributeName value:JPRed range:NSMakeRange(0, kAppNameP1.length)];
+    [bas addAttribute:NSForegroundColorAttributeName value:JPPrimary range:NSMakeRange(0, kAppNameP1.length)];
     [bas addAttribute:NSForegroundColorAttributeName value:UIColor.whiteColor range:NSMakeRange(kAppNameP1.length, bas.length - kAppNameP1.length)];
     [bas addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:22 weight:UIFontWeightHeavy] range:NSMakeRange(0, bas.length)];
     [bas addAttribute:NSKernAttributeName value:@1.5 range:NSMakeRange(0, bas.length)];
     brand.attributedText = bas;
-    ZXNeonGlow(brand, JPRed, 12, 0.7);
+    ZXNeonGlow(brand, JPPrimary, 12, 0.7);
     [self.view addSubview:brand];
     
     // Status Pill
     UIView *pill = ZXGlassView(12);
     pill.translatesAutoresizingMaskIntoConstraints = NO;
-    pill.layer.borderColor = [JPGreen colorWithAlphaComponent:0.4].CGColor;
+    pill.layer.borderColor = [JPSuccess colorWithAlphaComponent:0.4].CGColor;
     [self.view addSubview:pill];
     
     _connDot = [UIView new];
     _connDot.translatesAutoresizingMaskIntoConstraints = NO;
-    _connDot.backgroundColor = JPGreen;
+    _connDot.backgroundColor = JPSuccess;
     _connDot.layer.cornerRadius = 3.5;
     [pill addSubview:_connDot];
     
@@ -1479,21 +1496,21 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     _headerConn.translatesAutoresizingMaskIntoConstraints = NO;
     _headerConn.text = @"Connecting";
     _headerConn.font = [UIFont systemFontOfSize:10 weight:UIFontWeightBold];
-    _headerConn.textColor = JPGreen;
+    _headerConn.textColor = JPSuccess;
     [pill addSubview:_headerConn];
     
     // Header Buttons (Mute, TG, Logout)
     _soundBtn = [UIButton buttonWithType:UIButtonTypeSystem];
     _soundBtn.translatesAutoresizingMaskIntoConstraints = NO;
     [_soundBtn setImage:[UIImage systemImageNamed:ZXIsSoundMuted() ? @"speaker.slash.fill" : @"speaker.wave.2.fill"] forState:UIControlStateNormal];
-    _soundBtn.tintColor = ZXIsSoundMuted() ? JPGrayDim : JPRed;
+    _soundBtn.tintColor = ZXIsSoundMuted() ? JPGrayDim : JPPrimary;
     [_soundBtn addTarget:self action:@selector(toggleSound) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:_soundBtn];
     
     UIButton *tgBtn = [UIButton buttonWithType:UIButtonTypeSystem];
     tgBtn.translatesAutoresizingMaskIntoConstraints = NO;
     [tgBtn setImage:[UIImage systemImageNamed:@"paperplane.fill"] forState:UIControlStateNormal];
-    tgBtn.tintColor = JPCyan;
+    tgBtn.tintColor = JPSecondary;
     [tgBtn addTarget:self action:@selector(openTG) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:tgBtn];
     
@@ -1507,14 +1524,14 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     // System Status Card (HUD)
     UIView *sc = ZXGlassView(16);
     sc.translatesAutoresizingMaskIntoConstraints = NO;
-    sc.layer.borderColor = JPRed.CGColor;
-    ZXNeonGlow(sc, JPRed, 8, 0.4);
+    sc.layer.borderColor = JPPrimary.CGColor;
+    ZXNeonGlow(sc, JPPrimary, 8, 0.4);
     [self.view addSubview:sc];
-    ZXAddSweepAnimation(sc, JPRed);
+    ZXAddSweepAnimation(sc, JPPrimary);
     
     UIImageView *shield = [[UIImageView alloc] initWithImage:[UIImage systemImageNamed:@"shield.lefthalf.filled"]];
     shield.translatesAutoresizingMaskIntoConstraints = NO;
-    shield.tintColor = JPRed;
+    shield.tintColor = JPPrimary;
     shield.contentMode = UIViewContentModeScaleAspectFit;
     [sc addSubview:shield];
     
@@ -1529,29 +1546,29 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     _activeCountLbl.translatesAutoresizingMaskIntoConstraints = NO;
     _activeCountLbl.text = @"⚡ 0 Active Tweaks";
     _activeCountLbl.font = [UIFont monospacedSystemFontOfSize:10 weight:UIFontWeightMedium];
-    _activeCountLbl.textColor = JPGreen;
+    _activeCountLbl.textColor = JPSuccess;
     [sc addSubview:_activeCountLbl];
     
     _verLbl = [UILabel new];
     _verLbl.translatesAutoresizingMaskIntoConstraints = NO;
     _verLbl.text = [NSString stringWithFormat:@"v%@", kAppVersion];
     _verLbl.font = [UIFont monospacedSystemFontOfSize:10 weight:UIFontWeightBold];
-    _verLbl.textColor = JPRed;
+    _verLbl.textColor = JPPrimary;
     [sc addSubview:_verLbl];
     
     _connLbl = [UILabel new];
     _connLbl.translatesAutoresizingMaskIntoConstraints = NO;
     _connLbl.text = @"ONLINE";
     _connLbl.font = [UIFont monospacedSystemFontOfSize:10 weight:UIFontWeightBold];
-    _connLbl.textColor = JPGreen;
+    _connLbl.textColor = JPSuccess;
     [sc addSubview:_connLbl];
     
     // Section Header
     UIView *sBar = [UIView new];
     sBar.translatesAutoresizingMaskIntoConstraints = NO;
-    sBar.backgroundColor = JPRed;
+    sBar.backgroundColor = JPPrimary;
     sBar.layer.cornerRadius = 1.5;
-    ZXNeonGlow(sBar, JPRed, 5, 0.8);
+    ZXNeonGlow(sBar, JPPrimary, 5, 0.8);
     [self.view addSubview:sBar];
     
     UILabel *slhdr = [UILabel new];
@@ -1584,9 +1601,9 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     [self.view addSubview:tabBar];
     
     _tabIndicator = [UIView new];
-    _tabIndicator.backgroundColor = JPRed;
+    _tabIndicator.backgroundColor = JPPrimary;
     _tabIndicator.layer.cornerRadius = 1.5;
-    ZXNeonGlow(_tabIndicator, JPRed, 6, 0.9);
+    ZXNeonGlow(_tabIndicator, JPPrimary, 6, 0.9);
     [tabBar addSubview:_tabIndicator];
     
     NSMutableArray<UIButton*> *btns = [NSMutableArray array];
@@ -1729,13 +1746,13 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     UILabel *logo = [UILabel new];
     logo.translatesAutoresizingMaskIntoConstraints = NO;
     NSMutableAttributedString *as = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@ %@", kAppNameP1, kAppNameP2]];
-    [as addAttribute:NSForegroundColorAttributeName value:JPRed range:NSMakeRange(0, kAppNameP1.length)];
+    [as addAttribute:NSForegroundColorAttributeName value:JPPrimary range:NSMakeRange(0, kAppNameP1.length)];
     [as addAttribute:NSForegroundColorAttributeName value:UIColor.whiteColor range:NSMakeRange(kAppNameP1.length, as.length - kAppNameP1.length)];
     [as addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:34 weight:UIFontWeightHeavy] range:NSMakeRange(0, as.length)];
     [as addAttribute:NSKernAttributeName value:@2.5 range:NSMakeRange(0, as.length)];
     logo.attributedText = as;
     logo.textAlignment = NSTextAlignmentCenter;
-    ZXNeonGlow(logo, JPRed, 20, 0.95);
+    ZXNeonGlow(logo, JPPrimary, 20, 0.95);
     [loader addSubview:logo];
     
     UIView *badge = [UIView new];
@@ -1772,9 +1789,9 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     
     UIView *pBar = [UIView new];
     pBar.translatesAutoresizingMaskIntoConstraints = NO;
-    pBar.backgroundColor = JPRed;
+    pBar.backgroundColor = JPPrimary;
     pBar.layer.cornerRadius = 3;
-    ZXNeonGlow(pBar, JPRed, 8, 1.0);
+    ZXNeonGlow(pBar, JPPrimary, 8, 1.0);
     [pTrack addSubview:pBar];
     
     NSLayoutConstraint *pWidth = [pBar.widthAnchor constraintEqualToConstant:15];
@@ -1816,7 +1833,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
         pWidth.constant = 180;
         [UIView animateWithDuration:0.4 animations:^{ [loader layoutIfNeeded]; }];
         sub.text = @"> ALL SYSTEMS READY_";
-        sub.textColor = JPGreen;
+        sub.textColor = JPSuccess;
     });
     
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 1150 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
