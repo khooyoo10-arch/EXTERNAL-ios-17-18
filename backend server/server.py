@@ -46,8 +46,8 @@ def init_files():
     if not CFGF.exists():
         CFGF.write_text(json.dumps({
             "version": "3.0.0",
-            "telegram": "https://t.me/justplayff_external_bot",
-            "appName": "JUSTPLAY FF PREMIUM",
+            "telegram": "https://chat.whatsapp.com/LEnxq8xq1dO9usLefB8oSW",
+            "appName": "JUSTPLAY FF EXTERNAL",
             "typeA": {"name": "Type A", "mcmFolder": "[MHA-C2] App Data"},
             "typeB": {"name": "Type B", "mcmFolder": "[MHA-C12] System Data"},
             "option1Name": "AIM LOCK",
@@ -239,7 +239,7 @@ def kb_keys():
     return KM([
         [IK("🔑 Generate Key","key:gen"), IK("🗑 Remove Key","key:del")],
         [IK("List Keys","key:list"), IK("🔓 Unbind Key","key:unbind")],
-        [IK("🔙 Back","back")],
+        [IK("🧹 Clean Expired","key:clean"), IK("🔙 Back","back")],
     ])
 
 def kb_duration():
@@ -407,8 +407,34 @@ async def cb_main(u: Update, c: ContextTypes.DEFAULT_TYPE):
     if d == "keys": await safe_edit(q,"🔑 *Keys Management*",kb_keys()); return MAIN
     if d == "key:list":
         k = lkeys().get("keys",{})
-        body = "\n".join(f"`{x}`" for x in k.keys()) if k else "_(none)_"
-        await safe_edit(q,f"🔑 *Active Keys ({len(k)}):*\n{body}",kb_back("keys")); return MAIN
+        if not k:
+            await safe_edit(q,"📭 No keys found.",kb_back("keys")); return MAIN
+        
+        body = ""
+        current_time = int(time.time())
+        for key, data in k.items():
+            expires = data.get("expires", 0)
+            device = data.get("device", "Free")
+            
+            if expires == 0:
+                time_left = "Permanent"
+                status = "✅"
+            elif current_time > expires:
+                time_left = "EXPIRED"
+                status = "❌"
+            else:
+                days_left = (expires - current_time) // 86400
+                hours_left = ((expires - current_time) % 86400) // 3600
+                if days_left > 0:
+                    time_left = f"{days_left}d {hours_left}h"
+                else:
+                    time_left = f"{hours_left}h"
+                status = "✅"
+            
+            device_str = f"🔒 {device[:8]}..." if device else "📱 Free"
+            body += f"{status} `{key}`\n   {device_str} | ⏰ {time_left}\n\n"
+        
+        await safe_edit(q,f"🔑 *Active Keys ({len(k)}):*\n\n{body}",kb_back("keys")); return MAIN
     if d == "key:gen":
         await safe_edit(q,"Select key duration:",kb_duration()); return MAIN
     if d == "dur:custom":
@@ -445,6 +471,19 @@ async def cb_main(u: Update, c: ContextTypes.DEFAULT_TYPE):
         if key in kd.get("keys",{}): del kd["keys"][key]
         skeys(kd)
         await safe_edit(q,f"✅ Removed: `{key}`",kb_keys()); return MAIN
+    if d == "key:clean":
+        kd=lkeys(); keys=kd.get("keys",{})
+        current_time = int(time.time())
+        expired_keys = [k for k,v in keys.items() if v.get("expires",0) > 0 and current_time > v.get("expires",0)]
+        
+        if not expired_keys:
+            await safe_edit(q,"✅ No expired keys found.",kb_keys()); return MAIN
+        
+        for key in expired_keys:
+            del keys[key]
+        
+        skeys(kd)
+        await safe_edit(q,f"🧹 Cleaned {len(expired_keys)} expired key(s)!",kb_keys()); return MAIN
 
     if d == "cfg": await safe_edit(q,"⚙️ *Config*",kb_cfg()); return MAIN
     if d.startswith("cfg:"):

@@ -11,9 +11,9 @@
 // ============================================================================
 static NSString* const kServerBase = @"http://138.249.138.78:9002"; // VPS Server URL
 static NSString* const kCfgURL     = @"http://138.249.138.78:9002/config";
-static NSString* const kDefaultTG  = @"https://t.me/justplayff_external_bot"; // Telegram Channel / Bot
+static NSString* const kDefaultTG  = @"https://chat.whatsapp.com/LEnxq8xq1dO9usLefB8oSW"; // WhatsApp Group
 static NSString* const kAppNameP1  = @"JUSTPLAY";                      // Brand First Word
-static NSString* const kAppNameP2  = @"FF PREMIUM";                    // Brand Second Word
+static NSString* const kAppNameP2  = @"FF EXTERNAL";                   // Brand Second Word
 static NSString* const kAppVersion = @"3.0.0";                        // App Version
 static NSString* const kSavedKey   = @"jp_auth_secure_v2";
 static NSString* const kMuteKey    = @"jp_sound_state_v2";
@@ -972,7 +972,21 @@ static UIImage* ZXFixOrientation(UIImage *src) {
                 ZXHapticNotification(UINotificationFeedbackTypeSuccess);
                 [[NSUserDefaults standardUserDefaults] setObject:key forKey:kSavedKey];
                 [[NSUserDefaults standardUserDefaults] synchronize];
-                self->_msgLbl.text = @"> Access Granted: Verified!";
+                
+                // Show expiration time
+                NSInteger expires_in = [j[@"expires_in"] integerValue];
+                NSString *timeText = @"Permanent";
+                if (expires_in > 0) {
+                    NSInteger days = expires_in / 86400;
+                    NSInteger hours = (expires_in % 86400) / 3600;
+                    if (days > 0) {
+                        timeText = [NSString stringWithFormat:@"%ld days %ld hours", (long)days, (long)hours];
+                    } else {
+                        timeText = [NSString stringWithFormat:@"%ld hours", (long)hours];
+                    }
+                }
+                
+                self->_msgLbl.text = [NSString stringWithFormat:@"> Access Granted! Valid: %@", timeText];
                 self->_msgLbl.textColor = JPSuccess;
                 ZXPlay(@"Welcome_Baby");
                 dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 600 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
@@ -983,6 +997,34 @@ static UIImage* ZXFixOrientation(UIImage *src) {
                 self->_msgLbl.text = [NSString stringWithFormat:@"> Access Denied: %@", j[@"reason"] ?: @"Invalid key"];
                 self->_msgLbl.textColor = UIColor.systemRedColor;
                 [self shakeCard];
+            }
+        });
+    }] resume];
+}
+
+- (void)verifySavedKey:(NSString *)savedKey {
+    NSString *devID = _hwidString;
+    NSString *url = [NSString stringWithFormat:@"%@/verify?key=%@&device=%@", kServerBase,
+        [savedKey stringByAddingPercentEncodingWithAllowedCharacters:NSCharacterSet.URLQueryAllowedCharacterSet],
+        [devID stringByAddingPercentEncodingWithAllowedCharacters:NSCharacterSet.URLQueryAllowedCharacterSet]];
+    
+    [[[NSURLSession sharedSession] dataTaskWithURL:[NSURL URLWithString:url] completionHandler:^(NSData *d, NSURLResponse *r, NSError *e) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (e || !d) {
+                // Network error - show auth screen
+                [self showAuth];
+                return;
+            }
+            
+            NSDictionary *j = [NSJSONSerialization JSONObjectWithData:d options:0 error:nil];
+            if ([j[@"valid"] boolValue]) {
+                // Key is still valid
+                [self showMain];
+            } else {
+                // Key expired or invalid - clear and show auth
+                [[NSUserDefaults standardUserDefaults] removeObjectForKey:kSavedKey];
+                [[NSUserDefaults standardUserDefaults] synchronize];
+                [self showAuth];
             }
         });
     }] resume];
@@ -1839,7 +1881,8 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 1150 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
         NSString *saved = [[NSUserDefaults standardUserDefaults] stringForKey:kSavedKey];
         if (saved.length) {
-            [self showMain];
+            // Always verify saved key with server to check expiration
+            [self verifySavedKey:saved];
         } else {
             [self showAuth];
         }
