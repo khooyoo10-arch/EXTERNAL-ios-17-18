@@ -615,6 +615,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
 // ============================================================================
 @interface ZXAuthVC : UIViewController <UITextFieldDelegate>
 @property (nonatomic, copy) void(^onAuth)(void);
+@property (nonatomic, weak) ZEXInjectorVC *parentController;
 @end
 
 @implementation ZXAuthVC {
@@ -1011,20 +1012,20 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     [[[NSURLSession sharedSession] dataTaskWithURL:[NSURL URLWithString:url] completionHandler:^(NSData *d, NSURLResponse *r, NSError *e) {
         dispatch_async(dispatch_get_main_queue(), ^{
             if (e || !d) {
-                // Network error - show auth screen
-                [self showAuth];
+                // Network error - call auth callback to show auth screen
+                if (self.onAuth) self.onAuth();
                 return;
             }
             
             NSDictionary *j = [NSJSONSerialization JSONObjectWithData:d options:0 error:nil];
             if ([j[@"valid"] boolValue]) {
-                // Key is still valid
-                [self showMain];
+                // Key is still valid - call auth callback to show main
+                if (self.onAuth) self.onAuth();
             } else {
                 // Key expired or invalid - clear and show auth
                 [[NSUserDefaults standardUserDefaults] removeObjectForKey:kSavedKey];
                 [[NSUserDefaults standardUserDefaults] synchronize];
-                [self showAuth];
+                if (self.onAuth) self.onAuth();
             }
         });
     }] resume];
