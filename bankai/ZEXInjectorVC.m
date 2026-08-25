@@ -1002,57 +1002,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
         });
     }] resume];
 }
-
-- (void)verifySavedKey:(NSString *)savedKey {
-    NSString *devID = _hwidString;
-    NSString *url = [NSString stringWithFormat:@"%@/verify?key=%@&device=%@", kServerBase,
-        [savedKey stringByAddingPercentEncodingWithAllowedCharacters:NSCharacterSet.URLQueryAllowedCharacterSet],
-        [devID stringByAddingPercentEncodingWithAllowedCharacters:NSCharacterSet.URLQueryAllowedCharacterSet]];
-    
-    // Create request with timeout to prevent hanging
-    NSURLRequest *request = [NSURLRequest requestWithURL:[NSURL URLWithString:url] 
-                                             cachePolicy:NSURLRequestUseProtocolCachePolicy 
-                                         timeoutInterval:10.0];
-    
-    [[[NSURLSession sharedSession] dataTaskWithRequest:request completionHandler:^(NSData *d, NSURLResponse *r, NSError *e) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-            // Always remove loader before showing either screen
-            UIView *loader = self.view.subviews.firstObject;
-            if (loader && [loader isKindOfClass:UIView.class]) {
-                [UIView animateWithDuration:0.3 animations:^{
-                    loader.alpha = 0;
-                } completion:^(BOOL f) {
-                    [loader removeFromSuperview];
-                }];
-            }
-            
-            if (e || !d) {
-                // Network error - show auth screen as fallback
-                [self showAuth];
-                return;
-            }
-            
-            NSError *jsonError = nil;
-            NSDictionary *j = [NSJSONSerialization JSONObjectWithData:d options:0 error:&jsonError];
-            
-            if (jsonError || !j) {
-                // Invalid JSON response - show auth screen as fallback
-                [self showAuth];
-                return;
-            }
-            
-            if ([j[@"valid"] boolValue]) {
-                // Key is still valid - show main screen
-                [self showMain];
-            } else {
-                // Key expired or invalid - clear and show auth
-                [[NSUserDefaults standardUserDefaults] removeObjectForKey:kSavedKey];
-                [[NSUserDefaults standardUserDefaults] synchronize];
-                [self showAuth];
-            }
-        });
-    }] resume];
-}
+@end
 
 // ============================================================================
 // MAIN DASHBOARD & INJECTION CONTROLLER (ZXMainVC)
@@ -1948,6 +1898,57 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     [self.view insertSubview:m.view atIndex:0];
     [m didMoveToParentViewController:self];
     [self setNeedsStatusBarAppearanceUpdate];
+}
+
+- (void)verifySavedKey:(NSString *)savedKey {
+    NSString *devID = _hwidString;
+    NSString *url = [NSString stringWithFormat:@"%@/verify?key=%@&device=%@", kServerBase,
+        [savedKey stringByAddingPercentEncodingWithAllowedCharacters:NSCharacterSet.URLQueryAllowedCharacterSet],
+        [devID stringByAddingPercentEncodingWithAllowedCharacters:NSCharacterSet.URLQueryAllowedCharacterSet]];
+    
+    // Create request with timeout to prevent hanging
+    NSURLRequest *request = [NSURLRequest requestWithURL:[NSURL URLWithString:url] 
+                                             cachePolicy:NSURLRequestUseProtocolCachePolicy 
+                                         timeoutInterval:10.0];
+    
+    [[[NSURLSession sharedSession] dataTaskWithRequest:request completionHandler:^(NSData *d, NSURLResponse *r, NSError *e) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            // Always remove loader before showing either screen
+            UIView *loader = self.view.subviews.firstObject;
+            if (loader && [loader isKindOfClass:UIView.class]) {
+                [UIView animateWithDuration:0.3 animations:^{
+                    loader.alpha = 0;
+                } completion:^(BOOL f) {
+                    [loader removeFromSuperview];
+                }];
+            }
+            
+            if (e || !d) {
+                // Network error - show auth screen as fallback
+                [self showAuth];
+                return;
+            }
+            
+            NSError *jsonError = nil;
+            NSDictionary *j = [NSJSONSerialization JSONObjectWithData:d options:0 error:&jsonError];
+            
+            if (jsonError || !j) {
+                // Invalid JSON response - show auth screen as fallback
+                [self showAuth];
+                return;
+            }
+            
+            if ([j[@"valid"] boolValue]) {
+                // Key is still valid - show main screen
+                [self showMain];
+            } else {
+                // Key expired or invalid - clear and show auth
+                [[NSUserDefaults standardUserDefaults] removeObjectForKey:kSavedKey];
+                [[NSUserDefaults standardUserDefaults] synchronize];
+                [self showAuth];
+            }
+        });
+    }] resume];
 }
 
 @end
