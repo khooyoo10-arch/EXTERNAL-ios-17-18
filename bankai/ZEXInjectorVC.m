@@ -1732,7 +1732,9 @@ static UIImage* ZXFixOrientation(UIImage *src) {
 // ============================================================================
 // ROOT CONTROLLER & SPLASH LOADER (ZEXInjectorVC)
 // ============================================================================
-@implementation ZEXInjectorVC
+@implementation ZEXInjectorVC {
+    NSString *_hwidString;
+}
 
 - (UIStatusBarStyle)preferredStatusBarStyle { return UIStatusBarStyleLightContent; }
 - (UIViewController*)childViewControllerForStatusBarStyle { return self.childViewControllers.lastObject; }
@@ -1741,6 +1743,10 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     [super viewDidLoad];
     self.view.frame = UIScreen.mainScreen.bounds;
     self.view.backgroundColor = JPBg;
+    
+    // Initialize HWID string
+    _hwidString = [[UIDevice currentDevice].identifierForVendor.UUIDString stringByReplacingOccurrencesOfString:@"-" withString:@""];
+    
     [self showLoadingScreen];
 }
 
