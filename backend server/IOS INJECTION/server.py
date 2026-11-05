@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ╔══════════════════════════════════════════════════════╗
-║     TxP TEAM THADAXPEAZA STORE — VPS Server + Telegram Bot          ║
+║     IPA TxP TEAM — VPS Server + Telegram Bot          ║
 ║   Flask API + Telegram Bot Management System         ║
 ╚══════════════════════════════════════════════════════╝
 Run: python3 server.py
@@ -47,7 +47,7 @@ def init_files():
         CFGF.write_text(json.dumps({
             "version": "2.8.0",
             "telegram": "https://t.me/justplayff_external_bot",
-            "appName": "TxP TEAM THADAXPEAZA STORE",
+            "appName": "IPA TxP TEAM",
             "typeA": {"name": "Type A", "mcmFolder": "[MHA-C2] App Data"},
             "typeB": {"name": "Type B", "mcmFolder": "[MHA-C12] System Data"},
             "option1Name": "AIM LOCK",
