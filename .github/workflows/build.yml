@@ -87,6 +87,10 @@ jobs:
             echo "Embedding Resources into app bundle..."
             cp -R bankai/Resources/* Payload/ZEXInjector.app/ 2>/dev/null || true
           fi
+          # Copy logo with original name
+          if [ -f "bankai/Resources/just_play_ff_logo.png" ]; then
+            cp bankai/Resources/just_play_ff_logo.png Payload/ZEXInjector.app/"just play ff_logo.png" 2>/dev/null || true
+          fi
           
           # Compile storyboard if ibtool is available
           if [ -f "bankai/Resources/LaunchScreen.storyboard" ]; then
@@ -107,13 +111,13 @@ jobs:
           fi
           
           # Create IPA package
-          zip -qry JUST-PLAY-FF.ipa Payload
+          zip -qry THADAXPEAZA-STORE.ipa Payload
           echo "=== IPA Package Created Successfully ==="
-          ls -lh JUST-PLAY-FF.ipa
+          ls -lh THADAXPEAZA-STORE.ipa
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: JUST-PLAY-FF-IPA
-          path: JUST-PLAY-FF.ipa
+          name: THADAXPEAZA-STORE-IPA
+          path: THADAXPEAZA-STORE.ipa
           retention-days: 30
