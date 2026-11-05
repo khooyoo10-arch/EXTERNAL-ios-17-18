@@ -7,7 +7,7 @@
 set -e
 
 echo "=============================================="
-echo "  Setting up JUSTPLAY FF External VPS Server  "
+echo "  Setting up TxP TEAM THADAXPEAZA STORE VPS Server  "
 echo "=============================================="
 
 # 1. Update and install packages
@@ -42,12 +42,12 @@ echo "[+] Opening port $PORT in firewall..."
 sudo ufw allow $PORT/tcp 2>/dev/null || true
 
 # 6. Create Systemd Service for 24/7 background running & auto-restart on boot
-SERVICE_FILE="/etc/systemd/system/justplayff-server.service"
+SERVICE_FILE="/etc/systemd/system/txpteam-server.service"
 echo "[+] Creating systemd service at $SERVICE_FILE..."
 
 sudo bash -c "cat <<EOF > $SERVICE_FILE
 [Unit]
-Description=JUSTPLAY FF External API and Telegram Bot
+Description=TxP TEAM THADAXPEAZA STORE API and Telegram Bot
 After=network.target
 
 [Service]
@@ -59,7 +59,7 @@ Restart=always
 RestartSec=5
 StandardOutput=syslog
 StandardError=syslog
-SyslogIdentifier=justplayff-server
+SyslogIdentifier=txpteam-server
 
 [Install]
 WantedBy=multi-user.target
@@ -68,13 +68,13 @@ EOF"
 # 7. Enable and start service
 echo "[+] Reloading systemd and enabling service..."
 sudo systemctl daemon-reload
-sudo systemctl enable justplayff-server
-sudo systemctl restart justplayff-server
+sudo systemctl enable txpteam-server
+sudo systemctl restart txpteam-server
 
 echo "=============================================="
 echo "  Setup Complete! Server is running in background! "
 echo "=============================================="
-echo "Check status: sudo systemctl status justplayff-server"
-echo "View logs:    sudo journalctl -u justplayff-server -f"
-echo "Restart:      sudo systemctl restart justplayff-server"
-echo "Stop:         sudo systemctl stop justplayff-server"
+echo "Check status: sudo systemctl status txpteam-server"
+echo "View logs:    sudo journalctl -u txpteam-server -f"
+echo "Restart:      sudo systemctl restart txpteam-server"
+echo "Stop:         sudo systemctl stop txpteam-server"
