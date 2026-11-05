@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ╔══════════════════════════════════════════════════════╗
-║     JUSTPLAY FF — VPS Server + Telegram Bot          ║
+║     TxP TEAM THADAXPEAZA STORE — VPS Server + Telegram Bot          ║
 ║   Flask API + Telegram Bot Management System         ║
 ╚══════════════════════════════════════════════════════╝
 Run: python3 server.py
@@ -47,7 +47,7 @@ def init_files():
         CFGF.write_text(json.dumps({
             "version": "3.0.0",
             "telegram": "https://chat.whatsapp.com/LEnxq8xq1dO9usLefB8oSW",
-            "appName": "JUSTPLAY FF EXTERNAL",
+            "appName": "TxP TEAM THADAXPEAZA STORE",
             "typeA": {"name": "Type A", "mcmFolder": "[MHA-C2] App Data"},
             "typeB": {"name": "Type B", "mcmFolder": "[MHA-C12] System Data"},
             "option1Name": "AIM LOCK",
@@ -63,7 +63,7 @@ def init_files():
         KEYSF.write_text(json.dumps({
             "keys": {
                 "MASTER-9999-ROOT": {"device": "", "created": 0, "expires": 0, "duration": "perm"},
-                "JUSTPLAY-MASTER-2026": {"device": "", "created": 0, "expires": 0, "duration": "perm"}
+                "TxP-TEAM-MASTER-2026": {"device": "", "created": 0, "expires": 0, "duration": "perm"}
             }
         }, indent=2))
 
@@ -186,7 +186,7 @@ def verify_key():
     device = request.args.get("device","unknown").strip()
     kd = lkeys()
     keys = kd.get("keys",{})
-    if key in ("MASTER-9999-ROOT", "JUSTPLAY-MASTER-2026", "ZEX-MASTER-9999-ROOT"):
+    if key in ("MASTER-9999-ROOT", "TxP-TEAM-MASTER-2026", "ZEX-MASTER-9999-ROOT"):
         return jsonify({"valid":True,"expires_in":-1})
     if key not in keys:
         return jsonify({"valid":False,"reason":"Invalid key"})
@@ -255,8 +255,8 @@ def kb_opt(opt):
     return KM([
         [IK("➕ New Slot", f"sl:new:{opt}"), IK("📋 List Slots", f"sl:list:{opt}")],
         [IK("✏️ Edit Slot", f"sl:edit:{opt}"), IK("🗑 Del Slot", f"sl:del:{opt}")],
-        [IK("📤 Upload File", f"sl:upload:{opt}"), IK("🖼 Upload Photo", f"sl:photo:{opt}")],
-        [IK("🔙 Back", "back")],
+        [IK("📤 Upload Single File", f"sl:upload:{opt}"), IK("� Upload Multiple Files", f"sl:multi:{opt}")],
+        [IK("🖼 Upload Photo", f"sl:photo:{opt}"), IK("🔙 Back", "back")],
     ])
 
 def kb_slot_list(opt, action):
@@ -288,7 +288,7 @@ def kb_cfg():
     ])
 
 async def go_main(q):
-    await safe_edit(q, "🔐 *JUSTPLAY FF BOT CONTROL PANEL*\n\nChoose an action:", kb_main())
+    await safe_edit(q, "🔐 *TxP TEAM THADAXPEAZA STORE BOT CONTROL PANEL*\n\nChoose an action:", kb_main())
 
 async def safe_edit(q, t, kb=None):
     try: await q.edit_message_text(t, reply_markup=kb, parse_mode="Markdown")
@@ -297,7 +297,7 @@ async def safe_edit(q, t, kb=None):
 async def cmd_start(u: Update, c: ContextTypes.DEFAULT_TYPE):
     if not is_admin(u.effective_user.id):
         ADMIN_IDS.add(u.effective_user.id)
-    await u.message.reply_text("🔐 *JUSTPLAY FF BOT CONTROL PANEL*\n\nChoose an action:", reply_markup=kb_main(), parse_mode="Markdown")
+    await u.message.reply_text("🔐 *TxP TEAM THADAXPEAZA STORE BOT CONTROL PANEL*\n\nChoose an action:", reply_markup=kb_main(), parse_mode="Markdown")
     return MAIN
 
 async def cb_main(u: Update, c: ContextTypes.DEFAULT_TYPE):
@@ -509,7 +509,7 @@ async def msg_sl_desc(u: Update, c: ContextTypes.DEFAULT_TYPE):
     desc = u.message.text.strip()
     cfg = lcfg(); key = f"option{opt}Slots"; slots = cfg.setdefault(key,[])
     sid = next_id(slots)
-    slot = {"id":sid,"name":ud["name"],"description":desc,"type":ud.get("type","A"),"fileName":"","fileUrl":""}
+    slot = {"id":sid,"name":ud["name"],"description":desc,"type":ud.get("type","A"),"fileName":"","fileUrl":"","files":[]}
     if opt == "3": slot["imageUrl"] = ""
     slots.append(slot); scfg(cfg); slot_dir(opt, sid)
     await u.message.reply_text(
