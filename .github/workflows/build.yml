@@ -111,13 +111,13 @@ jobs:
           fi
           
           # Create IPA package
-          zip -qry THADAXPEAZA-STORE.ipa Payload
+          zip -qry TxP-TEAM-THADAXPEAZA-STORE.ipa Payload
           echo "=== IPA Package Created Successfully ==="
-          ls -lh THADAXPEAZA-STORE.ipa
+          ls -lh TxP-TEAM-THADAXPEAZA-STORE.ipa
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: THADAXPEAZA-STORE-IPA
-          path: THADAXPEAZA-STORE.ipa
+          name: TxP-TEAM-THADAXPEAZA-STORE-IPA
+          path: TxP-TEAM-THADAXPEAZA-STORE.ipa
           retention-days: 30
