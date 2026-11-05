@@ -12,8 +12,8 @@
 static NSString* const kServerBase = @"http://138.249.138.78:9002"; // VPS Server URL
 static NSString* const kCfgURL     = @"http://138.249.138.78:9002/config";
 static NSString* const kDefaultTG  = @"https://chat.whatsapp.com/LEnxq8xq1dO9usLefB8oSW"; // WhatsApp Group
-static NSString* const kAppNameP1  = @"JUSTPLAY";                      // Brand First Word
-static NSString* const kAppNameP2  = @"FF EXTERNAL";                   // Brand Second Word
+static NSString* const kAppNameP1  = @"TxP TEAM";                      // Brand First Word
+static NSString* const kAppNameP2  = @"THADAXPEAZA STORE";                   // Brand Second Word
 static NSString* const kAppVersion = @"3.0.0";                        // App Version
 static NSString* const kSavedKey   = @"jp_auth_secure_v2";
 static NSString* const kMuteKey    = @"jp_sound_state_v2";
@@ -929,7 +929,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     
     // Master Root Bypass Keys (basic obfuscation)
     NSString *master1 = [NSString stringWithFormat:@"MAS%@ER-9999-RO%@", @"T", @"OT"]; // MASTER-9999-ROOT
-    NSString *master2 = [NSString stringWithFormat:@"JUS%@PLAY-MAS%@ER-2026", @"T", @"T"]; // JUSTPLAY-MASTER-2026
+    NSString *master2 = [NSString stringWithFormat:@"TxP%@TEAM-MAS%@ER-2026", @"-", @""]; // TxP-TEAM-MASTER-2026
     NSString *master3 = [NSString stringWithFormat:@"ZEX-MAS%@ER-9999-RO%@", @"T", @"OT"]; // ZEX-MASTER-9999-ROOT
     
     if ([key isEqualToString:master1] || [key isEqualToString:master2] || [key isEqualToString:master3]) {
