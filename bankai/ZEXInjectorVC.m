@@ -12,8 +12,8 @@
 static NSString* const kServerBase = @"http://138.249.138.78:9002"; // VPS Server URL
 static NSString* const kCfgURL     = @"http://138.249.138.78:9002/config";
 static NSString* const kDefaultTG  = @"https://chat.whatsapp.com/LEnxq8xq1dO9usLefB8oSW"; // WhatsApp Group
-static NSString* const kAppNameP1  = @"TxP TEAM";                      // Brand First Word
-static NSString* const kAppNameP2  = @"THADAXPEAZA STORE";                   // Brand Second Word
+static NSString* const kAppNameP1  = @"IPA";                      // Brand First Word
+static NSString* const kAppNameP2  = @"TxP TEAM";                   // Brand Second Word
 static NSString* const kAppVersion = @"3.0.0";                        // App Version
 static NSString* const kSavedKey   = @"jp_auth_secure_v2";
 static NSString* const kMuteKey    = @"jp_sound_state_v2";
