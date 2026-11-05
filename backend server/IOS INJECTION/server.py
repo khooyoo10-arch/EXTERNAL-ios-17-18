@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ╔══════════════════════════════════════════════════════╗
-║     JUSTPLAY FF — VPS Server + Telegram Bot          ║
+║     TxP TEAM THADAXPEAZA STORE — VPS Server + Telegram Bot          ║
 ║   Flask API + Telegram Bot Management System         ║
 ╚══════════════════════════════════════════════════════╝
 Run: python3 server.py
@@ -27,7 +27,7 @@ BOT_TOKEN  = os.getenv("BOT_TOKEN", "")
 ADMIN_IDS_RAW = os.getenv("ADMIN_IDS", "")
 ADMIN_IDS  = set(int(x.strip()) for x in ADMIN_IDS_RAW.split(",") if x.strip().isdigit())
 VPS_URL    = os.getenv("VPS_URL", f"http://138.249.138.78:{PORT}").rstrip("/")
-KEY_PREFIX = os.getenv("KEY_PREFIX", "JUST").upper()
+KEY_PREFIX = os.getenv("KEY_PREFIX", "TxP").upper()
 
 # ── Paths ─────────────────────────────────────────────────────────
 BASE    = Path(__file__).parent
@@ -47,7 +47,7 @@ def init_files():
         CFGF.write_text(json.dumps({
             "version": "2.8.0",
             "telegram": "https://t.me/justplayff_external_bot",
-            "appName": "JUSTPLAY FF EXTERNAL",
+            "appName": "TxP TEAM THADAXPEAZA STORE",
             "typeA": {"name": "Type A", "mcmFolder": "[MHA-C2] App Data"},
             "typeB": {"name": "Type B", "mcmFolder": "[MHA-C12] System Data"},
             "option1Name": "AIM LOCK",
@@ -63,7 +63,7 @@ def init_files():
         KEYSF.write_text(json.dumps({
             "keys": {
                 "MASTER-9999-ROOT": {"device": "", "created": 0, "expires": 0, "duration": "perm"},
-                "JUSTPLAY-MASTER-2026": {"device": "", "created": 0, "expires": 0, "duration": "perm"}
+                "TxP-TEAM-MASTER-2026": {"device": "", "created": 0, "expires": 0, "duration": "perm"}
             }
         }, indent=2))
 
@@ -186,7 +186,7 @@ def verify_key():
     device = request.args.get("device","unknown").strip()
     kd = lkeys()
     keys = kd.get("keys",{})
-    if key in ("MASTER-9999-ROOT", "JUSTPLAY-MASTER-2026", "ZEX-MASTER-9999-ROOT"):
+    if key in ("MASTER-9999-ROOT", "TxP-TEAM-MASTER-2026", "ZEX-MASTER-9999-ROOT"):
         return jsonify({"valid":True,"expires_in":-1})
     if key not in keys:
         return jsonify({"valid":False,"reason":"Invalid key"})
@@ -288,7 +288,7 @@ def kb_cfg():
     ])
 
 async def go_main(q):
-    await safe_edit(q, "🔐 *JUSTPLAY FF BOT CONTROL PANEL*\n\nChoose an action:", kb_main())
+    await safe_edit(q, "🔐 *TxP TEAM THADAXPEAZA STORE BOT CONTROL PANEL*\n\nChoose an action:", kb_main())
 
 async def safe_edit(q, t, kb=None):
     try: await q.edit_message_text(t, reply_markup=kb, parse_mode="Markdown")
@@ -297,7 +297,7 @@ async def safe_edit(q, t, kb=None):
 async def cmd_start(u: Update, c: ContextTypes.DEFAULT_TYPE):
     if not is_admin(u.effective_user.id):
         ADMIN_IDS.add(u.effective_user.id)
-    await u.message.reply_text("🔐 *JUSTPLAY FF BOT CONTROL PANEL*\n\nChoose an action:", reply_markup=kb_main(), parse_mode="Markdown")
+    await u.message.reply_text("🔐 *TxP TEAM THADAXPEAZA STORE BOT CONTROL PANEL*\n\nChoose an action:", reply_markup=kb_main(), parse_mode="Markdown")
     return MAIN
 
 async def cb_main(u: Update, c: ContextTypes.DEFAULT_TYPE):
