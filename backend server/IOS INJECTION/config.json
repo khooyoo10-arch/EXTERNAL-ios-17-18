@@ -1,7 +1,7 @@
 {
   "version": "3.0.0",
   "telegram": "https://chat.whatsapp.com/LEnxq8xq1dO9usLefB8oSW",
-  "appName": "JUSTPLAY FF EXTERNAL",
+  "appName": "TxP TEAM THADAXPEAZA STORE",
   "option1Name": "AIM LOCK",
   "option2Name": "LOCATION",
   "option3Name": "MOD SKIN",
@@ -26,7 +26,8 @@
       "imageUrl": "http://144.172.105.169:9002/slots/option1/1/cover.jpg",
       "subPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles/",
       "ffthPath": "com.dts.freefireth/Documents/contentcache/Compulsory/ios/gameassetbundles",
-      "ffmaxPath": "com.dts.freefiremax/Documents/contentcache/Compulsory/ios/gameassetbundles/"
+      "ffmaxPath": "com.dts.freefiremax/Documents/contentcache/Compulsory/ios/gameassetbundles/",
+      "files": []
     },
     {
       "id": 2,
