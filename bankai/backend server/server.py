@@ -22,7 +22,7 @@ logging.basicConfig(format="%(asctime)s %(levelname)s %(message)s", level=loggin
 log = logging.getLogger(__name__)
 
 # ── Settings ──────────────────────────────────────────────────────
-PORT       = int(os.getenv("PORT", "9002"))
+PORT       = int(os.getenv("PORT", "9009"))
 BOT_TOKEN  = os.getenv("BOT_TOKEN", "")
 ADMIN_IDS_RAW = os.getenv("ADMIN_IDS", "")
 ADMIN_IDS  = set(int(x.strip()) for x in ADMIN_IDS_RAW.split(",") if x.strip().isdigit())

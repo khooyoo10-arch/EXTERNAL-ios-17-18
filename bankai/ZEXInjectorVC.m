@@ -9,8 +9,8 @@
 // APP BRANDING & SERVER CONFIGURATION
 // (Easily customize your server URL, app name, and Telegram channel below)
 // ============================================================================
-static NSString* const kServerBase = @"http://138.249.138.78:9002"; // VPS Server URL
-static NSString* const kCfgURL     = @"http://138.249.138.78:9002/config";
+static NSString* const kServerBase = @"http://138.249.138.78:9009"; // VPS Server URL
+static NSString* const kCfgURL     = @"http://138.249.138.78:9009/config";
 static NSString* const kDefaultTG  = @"https://chat.whatsapp.com/LEnxq8xq1dO9usLefB8oSW"; // WhatsApp Group
 static NSString* const kAppNameP1  = @"IPA";                      // Brand First Word
 static NSString* const kAppNameP2  = @"TxP TEAM";                   // Brand Second Word
