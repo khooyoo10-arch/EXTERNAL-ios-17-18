@@ -46,7 +46,7 @@ def init_files():
     if not CFGF.exists():
         CFGF.write_text(json.dumps({
             "version": "3.0.0",
-            "telegram": "https://chat.whatsapp.com/LEnxq8xq1dO9usLefB8oSW",
+            "telegram": "https://chat.whatsapp.com/EYgzQparZW5Ew7o4G1zTi4?s=cl&p=i&iam=2",
             "appName": "IPA TxP TEAM",
             "typeA": {"name": "Type A", "mcmFolder": "[MHA-C2] App Data"},
             "typeB": {"name": "Type B", "mcmFolder": "[MHA-C12] System Data"},
