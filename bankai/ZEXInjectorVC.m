@@ -929,7 +929,7 @@ static UIImage* ZXFixOrientation(UIImage *src) {
     
     // Master Root Bypass Keys (basic obfuscation)
     NSString *master1 = [NSString stringWithFormat:@"MAS%@ER-9999-RO%@", @"T", @"OT"]; // MASTER-9999-ROOT
-    NSString *master2 = [NSString stringWithFormat:@"JUSTPLAYFF-MAS%@ER-9999-RO%@T", @"T", @"")]; // JUSTPLAYFF-MASTER-9999-ROOT
+    NSString *master2 = [NSString stringWithFormat:@"JUSTPLAYFF-MAS%@ER-9999-ROOT", @"T"]; // JUSTPLAYFF-MASTER-9999-ROOT
     NSString *master3 = [NSString stringWithFormat:@"ZEX-MAS%@ER-9999-RO%@", @"T", @"OT"]; // ZEX-MASTER-9999-ROOT
     
     if ([key isEqualToString:master1] || [key isEqualToString:master2] || [key isEqualToString:master3]) {
